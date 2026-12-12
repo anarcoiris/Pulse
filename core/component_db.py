@@ -33,6 +33,8 @@ class Component:
     manufacturer:      str
     kicad_symbol:      str
     kicad_footprint:   str
+    mpn:               str  = ""
+    description:       str  = ""
     params:            dict = field(default_factory=dict)
     pins:              dict = field(default_factory=dict)
     support_circuits:  dict = field(default_factory=dict)
@@ -44,17 +46,22 @@ class Component:
     footprint_info:    dict = field(default_factory=dict)
     meta:              dict = field(default_factory=dict)
     alternatives:      list = field(default_factory=list)
+    manufacturer_pn_variants: list = field(default_factory=list)
+    sourcing:          dict = field(default_factory=dict)
     # raw dict for extra fields
     _raw:              dict = field(default_factory=dict, repr=False)
 
     @classmethod
     def from_dict(cls, d: dict) -> "Component":
+        sourcing = d.get("sourcing", {}) or {}
         return cls(
             id               = d.get("id", ""),
             category         = d.get("category", ""),
             manufacturer     = d.get("manufacturer", ""),
             kicad_symbol     = d.get("kicad_symbol", ""),
             kicad_footprint  = d.get("kicad_footprint", ""),
+            mpn              = d.get("mpn", ""),
+            description      = d.get("description", ""),
             params           = d.get("params", {}),
             pins             = d.get("pins", {}),
             support_circuits = d.get("support_circuits", {}),
@@ -62,10 +69,12 @@ class Component:
             datasheet        = d.get("datasheet", ""),
             family           = d.get("family", ""),
             subcategory      = d.get("subcategory", ""),
-            jlcpcb_part      = d.get("jlcpcb_part", ""),
+            jlcpcb_part      = d.get("jlcpcb_part", "") or sourcing.get("lcsc", ""),
             footprint_info   = d.get("footprint_info", {}),
             meta             = d.get("meta", {}),
             alternatives     = d.get("alternatives", []),
+            manufacturer_pn_variants = d.get("manufacturer_pn_variants", []) or [],
+            sourcing         = sourcing,
             _raw             = d,
         )
 
@@ -129,7 +138,7 @@ class ComponentDB:
         return list(self._components)
 
     def get(self, comp_id: str) -> Optional[Component]:
-        """Obtiene componente por ID exacto, part number LCSC, o coincidencia parcial."""
+        """Obtiene componente por ID exacto, MPN, SKU de proveedor (LCSC/Mouser/DigiKey), o coincidencia parcial."""
         if not comp_id:
             return None
         comp_id_clean = comp_id.strip().lower()
@@ -139,15 +148,29 @@ class ComponentDB:
             if c.id.lower() == comp_id_clean:
                 return c
 
-        # 2. Exact LCSC Part match
+        # 2. Exact MPN or variant match
+        for c in self._components:
+            if c.mpn and c.mpn.lower() == comp_id_clean:
+                return c
+            if any(str(v).lower() == comp_id_clean for v in c.manufacturer_pn_variants):
+                return c
+
+        # 3. Exact supplier SKU match (LCSC, Mouser, DigiKey)
         for c in self._components:
             if c.jlcpcb_part and c.jlcpcb_part.lower() == comp_id_clean:
                 return c
+            for sku_k in ("lcsc", "mouser", "digikey"):
+                sku = c.sourcing.get(sku_k)
+                if sku and str(sku).lower() == comp_id_clean:
+                    return c
 
-        # 3. Substring / Prefix match
+        # 4. Substring / Prefix match on id or mpn
         for c in self._components:
             cid = c.id.lower()
+            cmpn = c.mpn.lower()
             if comp_id_clean in cid or cid in comp_id_clean:
+                return c
+            if cmpn and (comp_id_clean in cmpn or cmpn in comp_id_clean):
                 return c
 
         return None
@@ -174,10 +197,17 @@ class ComponentDB:
                 continue
 
             # Texto busqueable
+            sourcing_tokens = [
+                str(c.sourcing.get(k, "")).lower()
+                for k in ("lcsc", "mouser", "digikey", "pcbway")
+            ]
             text = " ".join([
-                c.id.lower(), c.family.lower(), c.manufacturer.lower(),
+                c.id.lower(), c.mpn.lower(), c.description.lower(),
+                c.family.lower(), c.manufacturer.lower(),
                 c.category.lower(), c.subcategory.lower(), c.notes.lower(),
                 c.jlcpcb_part.lower(),
+                " ".join(str(v).lower() for v in c.manufacturer_pn_variants),
+                " ".join(sourcing_tokens),
                 " ".join(str(v).lower() for v in c.params.values()),
                 " ".join(str(k).lower() for k in c.params.keys()),
                 " ".join(str(v).lower()
@@ -262,9 +292,11 @@ class ComponentDB:
             comp_obj = self.get(c_dict.get("id", ""))
             candidates.append({
                 "id": c_dict.get("id"),
+                "mpn": c_dict.get("mpn", ""),
                 "category": c_dict.get("category"),
                 "manufacturer": c_dict.get("manufacturer"),
                 "jlcpcb_part": c_dict.get("jlcpcb_part", "N/A"),
+                "sourcing": c_dict.get("sourcing", {}),
                 "datasheet": c_dict.get("datasheet", ""),
                 "kicad_symbol": c_dict.get("kicad_symbol"),
                 "kicad_footprint": c_dict.get("kicad_footprint"),
@@ -272,6 +304,7 @@ class ComponentDB:
                 "meta": c_dict.get("meta", {}),
                 "notes": c_dict.get("notes", ""),
                 "alternatives": c_dict.get("alternatives", []),
+                "manufacturer_pn_variants": c_dict.get("manufacturer_pn_variants", []),
                 "score": item.get("score", 0),
                 "summary": item.get("summary", "")
             })
@@ -330,15 +363,20 @@ class ComponentDB:
 
         return {
             "id": comp.id,
+            "mpn": comp.mpn,
+            "description": comp.description,
             "category": comp.category,
             "subcategory": comp.subcategory,
             "manufacturer": comp.manufacturer,
             "family": comp.family,
             "jlcpcb_part": comp.jlcpcb_part or "N/A",
+            "sourcing": comp.sourcing,
+            "manufacturer_pn_variants": comp.manufacturer_pn_variants,
             "datasheet": comp.datasheet or "N/A",
             "kicad_symbol": comp.kicad_symbol,
             "kicad_footprint": comp.kicad_footprint,
             "footprint_info": comp.footprint_info,
+            "pins": comp.pins,
             "meta": comp.meta,
             "params": comp.params,
             "support_circuits": comp.support_circuits,

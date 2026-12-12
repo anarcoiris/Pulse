@@ -10,6 +10,19 @@ interface BOMSupplyChainTableProps {
   onSearchProviders: (query: string) => Promise<Record<string, ProviderItem[]>>;
 }
 
+/** Honest supply label: never shows fabricated price/stock for unverified data. */
+const supplyLabel = (p?: ProviderItem, emptyText = 'N/A'): string => {
+  if (!p || !p.part_number || p.part_number === 'N/A') return emptyText;
+  if (p.data_source === 'unverified') return 'unverified · no price/stock on record';
+  const stock = p.stock ?? p.stock_count;
+  const price = p.unit_price ?? (p.unit_price_usd || null);
+  const cur = p.currency || 'USD';
+  const priceTxt = price != null ? `${price.toFixed(3)} ${cur}` : 'price n/a';
+  if (p.data_source === 'quote') return `quoted ${priceTxt}${p.fetched_at ? ` (${p.fetched_at})` : ''}`;
+  const stockTxt = stock != null ? `${stock} in stock` : 'stock n/a';
+  return `${stockTxt} · ${priceTxt}`;
+};
+
 export const BOMSupplyChainTable: React.FC<BOMSupplyChainTableProps> = ({
   bom,
   totalCostJLC,
@@ -136,7 +149,7 @@ export const BOMSupplyChainTable: React.FC<BOMSupplyChainTableProps> = ({
                       )}
                     </div>
                     <div className="text-[10px] text-zinc-400 font-mono mt-0.5">
-                      {jlcInStock ? `${jlc?.stock} in stock · $${(jlc?.unit_price_usd || 0).toFixed(3)}` : 'Out of stock'}
+                      {supplyLabel(jlc, 'Out of stock')}
                     </div>
                   </td>
 
@@ -151,7 +164,7 @@ export const BOMSupplyChainTable: React.FC<BOMSupplyChainTableProps> = ({
                       <span className="font-mono text-zinc-300">{pcbway?.part_number || 'N/A'}</span>
                     </div>
                     <div className="text-[10px] text-zinc-400 font-mono mt-0.5">
-                      {pcbwayInStock ? `${pcbway?.stock} in stock · $${(pcbway?.unit_price_usd || 0).toFixed(3)}` : 'N/A'}
+                      {supplyLabel(pcbway)}
                     </div>
                   </td>
 
@@ -254,8 +267,7 @@ export const BOMSupplyChainTable: React.FC<BOMSupplyChainTableProps> = ({
                                 )}
                               </div>
                               <div className="text-[11px] text-zinc-400 mt-0.5">
-                                {item.manufacturer} · {item.package} · {item.stock} in stock · $
-                                {(item.unit_price_usd || 0).toFixed(3)}/unit
+                                {item.manufacturer} · {item.package || '—'} · {supplyLabel(item)}
                               </div>
                             </div>
 

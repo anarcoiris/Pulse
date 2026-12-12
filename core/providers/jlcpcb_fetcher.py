@@ -112,6 +112,7 @@ class JLCPCBProviderFetcher(BaseComponentProvider):
                 library_type=lib_type,
                 datasheet_url=datasheet,
                 in_stock=stock > 0,
+                data_source="live",
                 extra_meta={"jlcpcb_library": lib_type}
             )
         except Exception as err:
@@ -141,16 +142,16 @@ class JLCPCBProviderFetcher(BaseComponentProvider):
                 ProviderComponentResult(
                     provider="jlcpcb",
                     part_number=jlc_id if jlc_id != "N/A" else f"C_{c['id']}",
-                    mpn=c.get("id", ""),
+                    mpn=c.get("mpn") or c.get("id", ""),
                     manufacturer=c.get("manufacturer", "Generic"),
                     description=c.get("notes", c.get("category", "")),
                     package=c.get("footprint_info", {}).get("package", c.get("kicad_footprint", "")),
                     mounting_type=c.get("footprint_info", {}).get("mounting_type", "SMD"),
-                    stock_count=1000,
-                    unit_price_usd=0.25,
+                    # Local resolution only: price/stock unknown (no fabricated values)
                     library_type="basic" if jlc_id in ("C6186", "C165948", "C14663") else "extended",
                     datasheet_url=c.get("datasheet", ""),
-                    in_stock=True
+                    data_source="unverified",
+                    extra_meta={"note": "Resolved from local DB; JLCPCB price/stock not verified"},
                 )
             )
         return results

@@ -1,0 +1,14 @@
+(session test_min.ses
+  (base_design test_min.dsn)
+  (routes
+    (resolution um 10)
+    (parser
+      (host_cad "KiCad's Pcbnew")
+      (host_version "10.0.3")
+    )
+    (library_out
+    )
+    (network_out
+    )
+  )
+)

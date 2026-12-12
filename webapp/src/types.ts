@@ -142,11 +142,20 @@ export interface ProviderItem {
   part_number?: string;
   mpn?: string;
   manufacturer?: string;
-  stock?: number;
+  package?: string;
+  stock?: number | null;
+  stock_count?: number | null;
   unit_price_usd?: number;
+  unit_price?: number | null;
+  currency?: string;
+  price_tiers?: { qty: number; price: number }[];
   library_type?: string;
   datasheet_url?: string;
   in_stock?: boolean;
+  /** 'live' (distributor API) | 'quote' (real fab quote) | 'unverified' (price/stock unknown) */
+  data_source?: 'live' | 'quote' | 'unverified';
+  fetched_at?: string;
+  lead_time_days?: number | null;
 }
 
 export interface BOMRow {
@@ -156,6 +165,7 @@ export interface BOMRow {
   footprint: string;
   jlcpcb: ProviderItem;
   pcbway: ProviderItem;
+  mouser?: ProviderItem;
   recommendation: string;
 }
 

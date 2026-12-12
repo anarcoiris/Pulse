@@ -1,6 +1,8 @@
 <#
 .SYNOPSIS
     PulseLab EDA Platform Launcher — Native & Container Orchestrator
+    Use with powershell -File "C:\Users\soyko\Documents\Ollama\docker\launch-pulselab.ps1" -Caddy -Domain "pulselab.ddns.net"
+
 .DESCRIPTION
     Launches PulseLab Generative Hardware Platform either in Docker Container mode
     (pulling from GHCR or building locally) or Native Python 3.12 mode.
@@ -36,9 +38,11 @@ param(
 
 $RepoRoot = if ($env:PULSE_REPO_PATH -and (Test-Path $env:PULSE_REPO_PATH)) {
     $env:PULSE_REPO_PATH
-} elseif (Test-Path (Join-Path $PSScriptRoot "docker-compose.pulselab.yml")) {
+}
+elseif (Test-Path (Join-Path $PSScriptRoot "docker-compose.pulselab.yml")) {
     $PSScriptRoot
-} else {
+}
+else {
     Split-Path $PSScriptRoot -Parent
 }
 Set-Location $RepoRoot
@@ -73,14 +77,16 @@ if ($Status) {
             Write-Host "  [Docker Container] ACTIVE" -ForegroundColor Green
             Write-Host "  $container" -ForegroundColor Gray
         }
-    } catch {}
+    }
+    catch {}
 
     # Check HTTP endpoint
     try {
         $resp = Invoke-RestMethod -Uri "http://localhost:$Port/api/v1/presets" -TimeoutSec 3 -ErrorAction Stop
         Write-Host "  [HTTP Gateway]     ONLINE at http://localhost:$Port" -ForegroundColor Green
         Write-Host "  [Presets Loaded]   $($resp.presets.Count) presets available" -ForegroundColor Green
-    } catch {
+    }
+    catch {
         Write-Host "  [HTTP Gateway]     OFFLINE on port $Port" -ForegroundColor DarkGray
     }
     Write-Host ""
@@ -107,7 +113,8 @@ if ($Stop) {
 if ($Logs) {
     if ($Mode -eq "Container") {
         docker compose -f $ComposeFile logs -f --tail=100
-    } else {
+    }
+    else {
         Get-Content (Join-Path $RepoRoot "logs\pulselab.log") -Wait -Tail 50
     }
     exit 0
@@ -139,7 +146,8 @@ if ($Mode -eq "Container") {
     Write-Host "[*] Starting PulseLab container stack $ProfileFlag..." -ForegroundColor Cyan
     if ($Caddy) {
         docker compose -f $ComposeFile --profile prod up -d
-    } else {
+    }
+    else {
         docker compose -f $ComposeFile up -d
     }
 
@@ -148,7 +156,8 @@ if ($Mode -eq "Container") {
     if ($Caddy) {
         Write-Host "  ➜ Caddy Reverse Proxy / DDNS: https://$Domain (HTTP :80 / HTTPS :443)" -ForegroundColor Yellow
         Write-Host "  ➜ Direct API Gateway:          http://localhost:$Port" -ForegroundColor Cyan
-    } else {
+    }
+    else {
         Write-Host "  ➜ Web Studio & API:            http://localhost:$Port" -ForegroundColor Yellow
     }
     Write-Host "  ➜ API Documentation: http://localhost:$Port/docs" -ForegroundColor Cyan

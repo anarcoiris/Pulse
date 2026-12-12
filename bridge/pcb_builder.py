@@ -143,12 +143,19 @@ class PCBBuilder:
             SchematicGenerator(self._graph).save(str(sch_path))
             result["sch_path"] = str(sch_path)
 
-        # Export FreeRouting DSN file
+        # Export FreeRouting DSN and synchronized .rules file
         try:
             from bridge.freerouting_bridge import FreeRoutingBridge
             fr_bridge = FreeRoutingBridge()
             dsn_path = fr_bridge.export_dsn(out_path)
             result["dsn_path"] = str(dsn_path)
+            rules_path = fr_bridge.generate_rules_file(
+                dsn_path=dsn_path,
+                net_classes=self.net_classes or getattr(pcb, "net_classes", {}),
+                default_trace_width=self.trace_width,
+                clearance=getattr(pcb, "clearance", 0.15)
+            )
+            result["rules_path"] = str(rules_path)
         except Exception as e:
             result["dsn_error"] = str(e)
 

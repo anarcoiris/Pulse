@@ -40,3 +40,24 @@ def test_get_alternatives():
     assert len(alts) > 0
     alt_ids = [a["id"] for a in alts]
     assert "AP2112K-3.3" in alt_ids or "ME6211C33M5G" in alt_ids
+
+
+def test_schema_v2_mpn_sourcing_and_pins():
+    db = ComponentDB()
+    # Lookup by MPN, variant, LCSC and Mouser SKU
+    by_mpn = db.get("ESP32-S3-WROOM-1U-N8R8")
+    assert by_mpn is not None
+    assert by_mpn.jlcpcb_part == "C2913200"
+    assert by_mpn.sourcing.get("mouser") == "356-ESP32S3WRM1UN8R8"
+    assert len(by_mpn.sourcing.get("pcbway_quotes", [])) >= 1
+
+    by_mouser = db.get("356-ESP32S3WRM1UN8R8")
+    assert by_mouser is not None and by_mouser.id == "ESP32-S3-WROOM-1U-N8R8"
+
+    by_variant = db.get("ESP32-WROOM-32-N4")
+    assert by_variant is not None and by_variant.id == "ESP32-WROOM-32"
+
+    # Pin maps populated across library
+    with_pins = sum(1 for c in db.all() if c.pins)
+    assert with_pins == len(db.all()), f"Expected all components to have pins, got {with_pins}/{len(db.all())}"
+

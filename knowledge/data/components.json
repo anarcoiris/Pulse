@@ -11,16 +11,32 @@
     "kicad_footprint": "RF_Module:ESP32-S3-WROOM-1",
     "footprint_info": {
       "package": "SMD-44",
-      "dimensions_mm": [18.0, 25.5, 3.2],
-      "pin_count": 44,
-      "mounting_type": "SMD",
-      "thermal_pad": true
+      "dimensions_mm": [
+        18.0,
+        25.5,
+        3.2
+      ],
+      "pin_count": 41,
+      "mounting_type": "mixed",
+      "thermal_pad": true,
+      "verified_source": "KiCad:RF_Module.pretty/ESP32-S3-WROOM-1.kicad_mod",
+      "courtyard_mm": [
+        48.0,
+        41.2
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
       "voltage_range": "3.0V - 3.6V",
       "max_current_a": 0.5,
-      "interface_bus": ["USB OTG", "SPI", "I2C", "UART", "I2S", "SDIO"],
+      "interface_bus": [
+        "USB OTG",
+        "SPI",
+        "I2C",
+        "UART",
+        "I2S",
+        "SDIO"
+      ],
       "cpu": "Dual-core 32-bit LX7 @ 240MHz"
     },
     "params": {
@@ -37,15 +53,244 @@
       "cpu_cores": 2
     },
     "alternatives": [
-      {"id": "ESP32-WROOM-32", "reason": "Drop-in alternative if USB OTG hardware native features are not required"},
-      {"id": "RP2040", "reason": "Dual-core ARM alternative for non-wireless applications"}
+      {
+        "id": "ESP32-S3-WROOM-1U-N8R8",
+        "reason": "IPEX/U.FL external-antenna variant (smaller courtyard, no antenna keepout)"
+      },
+      {
+        "id": "ESP32-WROOM-32",
+        "reason": "Drop-in alternative if USB OTG hardware native features are not required"
+      },
+      {
+        "id": "RP2040",
+        "reason": "Dual-core ARM alternative for non-wireless applications"
+      }
     ],
     "support_circuits": {
       "decoupling": "100nF ceramic cap near pin 2 (3V3) + 10µF bulk capacitor",
       "reset": "10kΩ pull-up resistor to 3.3V on EN pin + 100nF capacitor to GND",
       "boot": "GPIO0 floating = normal boot; LOW = serial bootloader mode"
     },
-    "notes": "MCU principal de alta velocidad con aceleración Vector AI y soporte USB Nativo OTG."
+    "notes": "MCU principal de alta velocidad con aceleración Vector AI y soporte USB Nativo OTG.",
+    "mpn": "ESP32-S3-WROOM-1-N8R8",
+    "manufacturer_pn_variants": [
+      "ESP32-S3-WROOM-1",
+      "ESP32-S3-WROOM-1-N8",
+      "ESP32-S3-WROOM-1-N16R8"
+    ],
+    "sourcing": {
+      "lcsc": "C2913202",
+      "digikey": "",
+      "mouser": "356-EP32S3WROOM1N8R8",
+      "pcbway_quotes": [],
+      "price_tiers": [
+        {
+          "qty": 1,
+          "price": 5.73
+        },
+        {
+          "qty": 10,
+          "price": 5.08
+        },
+        {
+          "qty": 25,
+          "price": 4.7
+        },
+        {
+          "qty": 100,
+          "price": 4.32
+        },
+        {
+          "qty": 250,
+          "price": 4.11
+        },
+        {
+          "qty": 500,
+          "price": 3.9
+        },
+        {
+          "qty": 1000,
+          "price": 3.69
+        },
+        {
+          "qty": 2600,
+          "price": 3.6
+        }
+      ],
+      "unit_price": 5.73,
+      "currency": "EUR",
+      "stock": 153,
+      "lead_time_days": 91,
+      "rohs": "RoHS Compliant",
+      "checked_at": "2026-12-12T01:20:04+00:00"
+    },
+    "pins": {
+      "1": {
+        "name": "GND",
+        "role": "unspecified"
+      },
+      "2": {
+        "name": "3V3",
+        "role": "unspecified"
+      },
+      "3": {
+        "name": "EN",
+        "role": "unspecified"
+      },
+      "4": {
+        "name": "IO4",
+        "role": "unspecified"
+      },
+      "5": {
+        "name": "IO5",
+        "role": "unspecified"
+      },
+      "6": {
+        "name": "IO6",
+        "role": "unspecified"
+      },
+      "7": {
+        "name": "IO7",
+        "role": "unspecified"
+      },
+      "8": {
+        "name": "IO15",
+        "role": "unspecified"
+      },
+      "9": {
+        "name": "IO16",
+        "role": "unspecified"
+      },
+      "10": {
+        "name": "IO17",
+        "role": "unspecified"
+      },
+      "11": {
+        "name": "IO18",
+        "role": "unspecified"
+      },
+      "12": {
+        "name": "IO8",
+        "role": "unspecified"
+      },
+      "13": {
+        "name": "USB_D-",
+        "role": "unspecified"
+      },
+      "14": {
+        "name": "USB_D+",
+        "role": "unspecified"
+      },
+      "15": {
+        "name": "IO3",
+        "role": "unspecified"
+      },
+      "16": {
+        "name": "IO46",
+        "role": "unspecified"
+      },
+      "17": {
+        "name": "IO9",
+        "role": "unspecified"
+      },
+      "18": {
+        "name": "IO10",
+        "role": "unspecified"
+      },
+      "19": {
+        "name": "IO11",
+        "role": "unspecified"
+      },
+      "20": {
+        "name": "IO12",
+        "role": "unspecified"
+      },
+      "21": {
+        "name": "IO13",
+        "role": "unspecified"
+      },
+      "22": {
+        "name": "IO14",
+        "role": "unspecified"
+      },
+      "23": {
+        "name": "IO21",
+        "role": "unspecified"
+      },
+      "24": {
+        "name": "IO47",
+        "role": "unspecified"
+      },
+      "25": {
+        "name": "IO48",
+        "role": "unspecified"
+      },
+      "26": {
+        "name": "IO45",
+        "role": "unspecified"
+      },
+      "27": {
+        "name": "IO0",
+        "role": "unspecified"
+      },
+      "28": {
+        "name": "IO35",
+        "role": "unspecified"
+      },
+      "29": {
+        "name": "IO36",
+        "role": "unspecified"
+      },
+      "30": {
+        "name": "IO37",
+        "role": "unspecified"
+      },
+      "31": {
+        "name": "IO38",
+        "role": "unspecified"
+      },
+      "32": {
+        "name": "IO39",
+        "role": "unspecified"
+      },
+      "33": {
+        "name": "IO40",
+        "role": "unspecified"
+      },
+      "34": {
+        "name": "IO41",
+        "role": "unspecified"
+      },
+      "35": {
+        "name": "IO42",
+        "role": "unspecified"
+      },
+      "36": {
+        "name": "RXD0",
+        "role": "unspecified"
+      },
+      "37": {
+        "name": "TXD0",
+        "role": "unspecified"
+      },
+      "38": {
+        "name": "IO2",
+        "role": "unspecified"
+      },
+      "39": {
+        "name": "IO1",
+        "role": "unspecified"
+      },
+      "40": {
+        "name": "GND",
+        "role": "unspecified"
+      },
+      "41": {
+        "name": "GND",
+        "role": "unspecified"
+      }
+    },
+    "description": "Módulos multiprotocolo SMD module, ESP32-S3R8 with 8 MB Octal PSRAM die inside, 8 MB Quad SPI flash, PCB antenna"
   },
   {
     "id": "ESP32-WROOM-32",
@@ -59,16 +304,31 @@
     "kicad_footprint": "RF_Module:ESP32-WROOM-32",
     "footprint_info": {
       "package": "SMD-38",
-      "dimensions_mm": [18.0, 25.5, 3.1],
-      "pin_count": 38,
-      "mounting_type": "SMD",
-      "thermal_pad": true
+      "dimensions_mm": [
+        18.0,
+        25.5,
+        3.1
+      ],
+      "pin_count": 39,
+      "mounting_type": "mixed",
+      "thermal_pad": true,
+      "verified_source": "KiCad:RF_Module.pretty/ESP32-WROOM-32.kicad_mod",
+      "courtyard_mm": [
+        48.0,
+        41.25
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
       "voltage_range": "3.0V - 3.6V",
       "max_current_a": 0.5,
-      "interface_bus": ["SPI", "I2C", "UART", "I2S", "DAC"],
+      "interface_bus": [
+        "SPI",
+        "I2C",
+        "UART",
+        "I2S",
+        "DAC"
+      ],
       "cpu": "Dual-core Xtensa LX6 @ 240MHz"
     },
     "params": {
@@ -83,9 +343,223 @@
       "cpu_cores": 2
     },
     "alternatives": [
-      {"id": "ESP32-S3-WROOM-1", "reason": "Upgrade with USB OTG and AI vector instructions"}
+      {
+        "id": "ESP32-S3-WROOM-1",
+        "reason": "Upgrade with USB OTG and AI vector instructions"
+      }
     ],
-    "notes": "Módulo clásico WiFi/Bluetooth con doble núcleo para proyectos IoT generales."
+    "notes": "Módulo clásico WiFi/Bluetooth con doble núcleo para proyectos IoT generales.",
+    "mpn": "ESP32-WROOM-32E-N4",
+    "manufacturer_pn_variants": [
+      "ESP32-WROOM-32",
+      "ESP32-WROOM-32E",
+      "ESP32-WROOM-32-N4"
+    ],
+    "sourcing": {
+      "lcsc": "C181781",
+      "digikey": "",
+      "mouser": "356-ESP32WRM32E132PH",
+      "pcbway_quotes": [],
+      "price_tiers": [
+        {
+          "qty": 1,
+          "price": 4.97
+        },
+        {
+          "qty": 10,
+          "price": 4.44
+        },
+        {
+          "qty": 25,
+          "price": 3.7
+        },
+        {
+          "qty": 100,
+          "price": 3.6
+        },
+        {
+          "qty": 250,
+          "price": 3.29
+        },
+        {
+          "qty": 650,
+          "price": 3.16
+        },
+        {
+          "qty": 1300,
+          "price": 3.04
+        },
+        {
+          "qty": 1950,
+          "price": 2.97
+        }
+      ],
+      "unit_price": 4.97,
+      "currency": "EUR",
+      "stock": 14958,
+      "lead_time_days": 92,
+      "rohs": "RoHS Compliant",
+      "checked_at": "2026-12-12T01:22:35+00:00"
+    },
+    "pins": {
+      "1": {
+        "name": "GND",
+        "role": "unspecified"
+      },
+      "2": {
+        "name": "3V3",
+        "role": "unspecified"
+      },
+      "3": {
+        "name": "EN",
+        "role": "unspecified"
+      },
+      "4": {
+        "name": "SENSOR_VP",
+        "role": "unspecified"
+      },
+      "5": {
+        "name": "SENSOR_VN",
+        "role": "unspecified"
+      },
+      "6": {
+        "name": "IO34",
+        "role": "unspecified"
+      },
+      "7": {
+        "name": "IO35",
+        "role": "unspecified"
+      },
+      "8": {
+        "name": "IO32",
+        "role": "unspecified"
+      },
+      "9": {
+        "name": "IO33",
+        "role": "unspecified"
+      },
+      "10": {
+        "name": "IO25",
+        "role": "unspecified"
+      },
+      "11": {
+        "name": "IO26",
+        "role": "unspecified"
+      },
+      "12": {
+        "name": "IO27",
+        "role": "unspecified"
+      },
+      "13": {
+        "name": "IO14",
+        "role": "unspecified"
+      },
+      "14": {
+        "name": "IO12",
+        "role": "unspecified"
+      },
+      "15": {
+        "name": "GND",
+        "role": "unspecified"
+      },
+      "16": {
+        "name": "IO13",
+        "role": "unspecified"
+      },
+      "17": {
+        "name": "SHD/SD2",
+        "role": "unspecified"
+      },
+      "18": {
+        "name": "SWP/SD3",
+        "role": "unspecified"
+      },
+      "19": {
+        "name": "SCS/CMD",
+        "role": "unspecified"
+      },
+      "20": {
+        "name": "SCK/CLK",
+        "role": "unspecified"
+      },
+      "21": {
+        "name": "SDO/SD0",
+        "role": "unspecified"
+      },
+      "22": {
+        "name": "SDI/SD1",
+        "role": "unspecified"
+      },
+      "23": {
+        "name": "IO15",
+        "role": "unspecified"
+      },
+      "24": {
+        "name": "IO2",
+        "role": "unspecified"
+      },
+      "25": {
+        "name": "IO0",
+        "role": "unspecified"
+      },
+      "26": {
+        "name": "IO4",
+        "role": "unspecified"
+      },
+      "27": {
+        "name": "IO16",
+        "role": "unspecified"
+      },
+      "28": {
+        "name": "IO17",
+        "role": "unspecified"
+      },
+      "29": {
+        "name": "IO5",
+        "role": "unspecified"
+      },
+      "30": {
+        "name": "IO18",
+        "role": "unspecified"
+      },
+      "31": {
+        "name": "IO19",
+        "role": "unspecified"
+      },
+      "32": {
+        "name": "NC",
+        "role": "unspecified"
+      },
+      "33": {
+        "name": "IO21",
+        "role": "unspecified"
+      },
+      "34": {
+        "name": "U0RXD",
+        "role": "unspecified"
+      },
+      "35": {
+        "name": "U0TXD",
+        "role": "unspecified"
+      },
+      "36": {
+        "name": "IO22",
+        "role": "unspecified"
+      },
+      "37": {
+        "name": "IO23",
+        "role": "unspecified"
+      },
+      "38": {
+        "name": "GND",
+        "role": "unspecified"
+      },
+      "39": {
+        "name": "GND_PAD",
+        "role": "unspecified"
+      }
+    },
+    "description": " SMD Module, ESP32-D0WDQ6, 32Mbits SPI flash, UART Mode"
   },
   {
     "id": "ESP8266-ESP-12F",
@@ -96,19 +570,32 @@
     "jlcpcb_part": "C82891",
     "datasheet": "https://www.espressif.com/sites/default/files/documentation/0a-esp8266ex_datasheet_en.pdf",
     "kicad_symbol": "RF_Module:ESP-12F",
-    "kicad_footprint": "RF_Module:ESP-12F",
+    "kicad_footprint": "RF_Module:ESP-12E",
     "footprint_info": {
       "package": "SMD-16",
-      "dimensions_mm": [16.0, 24.0, 3.0],
-      "pin_count": 16,
+      "dimensions_mm": [
+        16.0,
+        24.0,
+        3.0
+      ],
+      "pin_count": 22,
       "mounting_type": "SMD",
-      "thermal_pad": false
+      "thermal_pad": false,
+      "verified_source": "KiCad:RF_Module.pretty/ESP-12E.kicad_mod",
+      "courtyard_mm": [
+        18.1,
+        25.3
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
       "voltage_range": "3.0V - 3.6V",
       "max_current_a": 0.3,
-      "interface_bus": ["SPI", "UART", "I2C"],
+      "interface_bus": [
+        "SPI",
+        "UART",
+        "I2C"
+      ],
       "cpu": "Single-core Tensilica L106 @ 80MHz"
     },
     "params": {
@@ -123,9 +610,109 @@
       "cpu_cores": 1
     },
     "alternatives": [
-      {"id": "ESP32-WROOM-32", "reason": "Dual core + Bluetooth upgrade"}
+      {
+        "id": "ESP32-WROOM-32",
+        "reason": "Dual core + Bluetooth upgrade"
+      }
     ],
-    "notes": "MCU WiFi de bajo coste ideal para actuadores y sensores IoT simples."
+    "notes": "MCU WiFi de bajo coste ideal para actuadores y sensores IoT simples.",
+    "mpn": "ESP-12F",
+    "sourcing": {
+      "lcsc": "C82891",
+      "digikey": "",
+      "mouser": "",
+      "pcbway_quotes": []
+    },
+    "pins": {
+      "1": {
+        "name": "~RST",
+        "role": "input"
+      },
+      "2": {
+        "name": "ADC",
+        "role": "input"
+      },
+      "3": {
+        "name": "EN",
+        "role": "input"
+      },
+      "4": {
+        "name": "GPIO16",
+        "role": "bidirectional"
+      },
+      "5": {
+        "name": "GPIO14",
+        "role": "bidirectional"
+      },
+      "6": {
+        "name": "GPIO12",
+        "role": "bidirectional"
+      },
+      "7": {
+        "name": "GPIO13",
+        "role": "bidirectional"
+      },
+      "8": {
+        "name": "VCC",
+        "role": "power_in"
+      },
+      "9": {
+        "name": "CS0",
+        "role": "input"
+      },
+      "10": {
+        "name": "MISO",
+        "role": "bidirectional"
+      },
+      "11": {
+        "name": "GPIO9",
+        "role": "bidirectional"
+      },
+      "12": {
+        "name": "GPIO10",
+        "role": "bidirectional"
+      },
+      "13": {
+        "name": "MOSI",
+        "role": "bidirectional"
+      },
+      "14": {
+        "name": "SCLK",
+        "role": "bidirectional"
+      },
+      "15": {
+        "name": "GND",
+        "role": "power_in"
+      },
+      "16": {
+        "name": "GPIO15",
+        "role": "bidirectional"
+      },
+      "17": {
+        "name": "GPIO2",
+        "role": "bidirectional"
+      },
+      "18": {
+        "name": "GPIO0",
+        "role": "bidirectional"
+      },
+      "19": {
+        "name": "GPIO4",
+        "role": "bidirectional"
+      },
+      "20": {
+        "name": "GPIO5",
+        "role": "bidirectional"
+      },
+      "21": {
+        "name": "GPIO3/RXD",
+        "role": "bidirectional"
+      },
+      "22": {
+        "name": "GPIO1/TXD",
+        "role": "bidirectional"
+      }
+    }
   },
   {
     "id": "STM32F103C8T6",
@@ -139,16 +726,31 @@
     "kicad_footprint": "Package_QFP:LQFP-48_7x7mm_P0.5mm",
     "footprint_info": {
       "package": "LQFP-48",
-      "dimensions_mm": [7.0, 7.0, 1.4],
+      "dimensions_mm": [
+        7.0,
+        7.0,
+        1.4
+      ],
       "pin_count": 48,
       "mounting_type": "SMD",
-      "thermal_pad": false
+      "thermal_pad": false,
+      "verified_source": "KiCad:Package_QFP.pretty/LQFP-48_7x7mm_P0.5mm.kicad_mod",
+      "courtyard_mm": [
+        10.3,
+        10.3
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
       "voltage_range": "2.0V - 3.6V",
       "max_current_a": 0.15,
-      "interface_bus": ["USB", "CAN", "SPI", "I2C", "USART"],
+      "interface_bus": [
+        "USB",
+        "CAN",
+        "SPI",
+        "I2C",
+        "USART"
+      ],
       "cpu": "ARM Cortex-M3 @ 72MHz"
     },
     "params": {
@@ -161,9 +763,254 @@
       "cpu_cores": 1
     },
     "alternatives": [
-      {"id": "STM32F411CEU6", "reason": "Higher performance Cortex-M4 with DSP and Floating Point Unit"}
+      {
+        "id": "STM32F411CEU6",
+        "reason": "Higher performance Cortex-M4 with DSP and Floating Point Unit"
+      }
     ],
-    "notes": "MCU ARM Cortex-M3 (Blue Pill core) muy popular para sistemas de control embebido."
+    "notes": "MCU ARM Cortex-M3 (Blue Pill core) muy popular para sistemas de control embebido.",
+    "mpn": "STM32F103C8T6",
+    "sourcing": {
+      "lcsc": "C8734",
+      "digikey": "",
+      "mouser": "511-STM32F103C8T6",
+      "pcbway_quotes": [],
+      "price_tiers": [
+        {
+          "qty": 1,
+          "price": 7.28
+        },
+        {
+          "qty": 10,
+          "price": 5.04
+        },
+        {
+          "qty": 25,
+          "price": 4.46
+        },
+        {
+          "qty": 100,
+          "price": 4.11
+        },
+        {
+          "qty": 250,
+          "price": 3.94
+        },
+        {
+          "qty": 500,
+          "price": 3.82
+        },
+        {
+          "qty": 1000,
+          "price": 3.77
+        },
+        {
+          "qty": 1500,
+          "price": 3.72
+        }
+      ],
+      "unit_price": 7.28,
+      "currency": "EUR",
+      "stock": 0,
+      "lead_time_days": 280,
+      "rohs": "RoHS Compliant",
+      "checked_at": "2026-12-12T01:20:12+00:00"
+    },
+    "pins": {
+      "1": {
+        "name": "VBAT",
+        "role": "power_in"
+      },
+      "2": {
+        "name": "PC13",
+        "role": "bidirectional"
+      },
+      "3": {
+        "name": "PC14",
+        "role": "bidirectional"
+      },
+      "4": {
+        "name": "PC15",
+        "role": "bidirectional"
+      },
+      "5": {
+        "name": "PD0",
+        "role": "bidirectional"
+      },
+      "6": {
+        "name": "PD1",
+        "role": "bidirectional"
+      },
+      "7": {
+        "name": "NRST",
+        "role": "input"
+      },
+      "8": {
+        "name": "VSSA",
+        "role": "power_in"
+      },
+      "9": {
+        "name": "VDDA",
+        "role": "power_in"
+      },
+      "10": {
+        "name": "PA0",
+        "role": "bidirectional"
+      },
+      "11": {
+        "name": "PA1",
+        "role": "bidirectional"
+      },
+      "12": {
+        "name": "PA2",
+        "role": "bidirectional"
+      },
+      "13": {
+        "name": "PA3",
+        "role": "bidirectional"
+      },
+      "14": {
+        "name": "PA4",
+        "role": "bidirectional"
+      },
+      "15": {
+        "name": "PA5",
+        "role": "bidirectional"
+      },
+      "16": {
+        "name": "PA6",
+        "role": "bidirectional"
+      },
+      "17": {
+        "name": "PA7",
+        "role": "bidirectional"
+      },
+      "18": {
+        "name": "PB0",
+        "role": "bidirectional"
+      },
+      "19": {
+        "name": "PB1",
+        "role": "bidirectional"
+      },
+      "20": {
+        "name": "PB2",
+        "role": "bidirectional"
+      },
+      "21": {
+        "name": "PB10",
+        "role": "bidirectional"
+      },
+      "22": {
+        "name": "PB11",
+        "role": "bidirectional"
+      },
+      "23": {
+        "name": "VSS",
+        "role": "power_in"
+      },
+      "24": {
+        "name": "VDD",
+        "role": "power_in"
+      },
+      "25": {
+        "name": "PB12",
+        "role": "bidirectional"
+      },
+      "26": {
+        "name": "PB13",
+        "role": "bidirectional"
+      },
+      "27": {
+        "name": "PB14",
+        "role": "bidirectional"
+      },
+      "28": {
+        "name": "PB15",
+        "role": "bidirectional"
+      },
+      "29": {
+        "name": "PA8",
+        "role": "bidirectional"
+      },
+      "30": {
+        "name": "PA9",
+        "role": "bidirectional"
+      },
+      "31": {
+        "name": "PA10",
+        "role": "bidirectional"
+      },
+      "32": {
+        "name": "PA11",
+        "role": "bidirectional"
+      },
+      "33": {
+        "name": "PA12",
+        "role": "bidirectional"
+      },
+      "34": {
+        "name": "PA13",
+        "role": "bidirectional"
+      },
+      "35": {
+        "name": "VSS",
+        "role": "passive"
+      },
+      "36": {
+        "name": "VDD",
+        "role": "power_in"
+      },
+      "37": {
+        "name": "PA14",
+        "role": "bidirectional"
+      },
+      "38": {
+        "name": "PA15",
+        "role": "bidirectional"
+      },
+      "39": {
+        "name": "PB3",
+        "role": "bidirectional"
+      },
+      "40": {
+        "name": "PB4",
+        "role": "bidirectional"
+      },
+      "41": {
+        "name": "PB5",
+        "role": "bidirectional"
+      },
+      "42": {
+        "name": "PB6",
+        "role": "bidirectional"
+      },
+      "43": {
+        "name": "PB7",
+        "role": "bidirectional"
+      },
+      "44": {
+        "name": "BOOT0",
+        "role": "input"
+      },
+      "45": {
+        "name": "PB8",
+        "role": "bidirectional"
+      },
+      "46": {
+        "name": "PB9",
+        "role": "bidirectional"
+      },
+      "47": {
+        "name": "VSS",
+        "role": "passive"
+      },
+      "48": {
+        "name": "VDD",
+        "role": "power_in"
+      }
+    },
+    "description": "Microcontroladores ARM (MCU) 32BIT Cortex M3 64KB 20KB RAM 2X12 ADC"
   },
   {
     "id": "STM32F411CEU6",
@@ -174,19 +1021,34 @@
     "jlcpcb_part": "C2688439",
     "datasheet": "https://www.st.com/resource/en/datasheet/stm32f411ce.pdf",
     "kicad_symbol": "MCU_ST_STM32F4:STM32F411CEUx",
-    "kicad_footprint": "Package_DFN_QFN:UFQFPN-48-1EP_7x7mm_P0.5mm_EP5.3x5.3mm",
+    "kicad_footprint": "Package_DFN_QFN:QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm",
     "footprint_info": {
       "package": "UFQFPN-48",
-      "dimensions_mm": [7.0, 7.0, 0.6],
-      "pin_count": 48,
+      "dimensions_mm": [
+        7.0,
+        7.0,
+        0.6
+      ],
+      "pin_count": 49,
       "mounting_type": "SMD",
-      "thermal_pad": true
+      "thermal_pad": true,
+      "verified_source": "KiCad:Package_DFN_QFN.pretty/QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm.kicad_mod",
+      "courtyard_mm": [
+        8.26,
+        8.26
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
       "voltage_range": "1.7V - 3.6V",
       "max_current_a": 0.2,
-      "interface_bus": ["USB OTG", "SPI", "I2C", "USART", "I2S"],
+      "interface_bus": [
+        "USB OTG",
+        "SPI",
+        "I2C",
+        "USART",
+        "I2S"
+      ],
       "cpu": "ARM Cortex-M4 with FPU @ 100MHz"
     },
     "params": {
@@ -199,9 +1061,242 @@
       "cpu_cores": 1
     },
     "alternatives": [
-      {"id": "STM32F103C8T6", "reason": "Lower cost option if FPU/512KB flash is not required"}
+      {
+        "id": "STM32F103C8T6",
+        "reason": "Lower cost option if FPU/512KB flash is not required"
+      }
     ],
-    "notes": "MCU ARM Cortex-M4 (Black Pill) a 100MHz con FPU y 512KB Flash."
+    "notes": "MCU ARM Cortex-M4 (Black Pill) a 100MHz con FPU y 512KB Flash.",
+    "mpn": "STM32F411CEU6",
+    "sourcing": {
+      "lcsc": "C2688439",
+      "digikey": "",
+      "mouser": "511-STM32F411CEU6",
+      "pcbway_quotes": [],
+      "price_tiers": [
+        {
+          "qty": 1,
+          "price": 7.25
+        },
+        {
+          "qty": 10,
+          "price": 5.35
+        },
+        {
+          "qty": 25,
+          "price": 4.92
+        },
+        {
+          "qty": 100,
+          "price": 4.48
+        }
+      ],
+      "unit_price": 7.25,
+      "currency": "EUR",
+      "stock": 2423,
+      "lead_time_days": 364,
+      "rohs": "RoHS Compliant",
+      "checked_at": "2026-12-12T01:20:15+00:00"
+    },
+    "pins": {
+      "1": {
+        "name": "VBAT",
+        "role": "power_in"
+      },
+      "2": {
+        "name": "PC13",
+        "role": "bidirectional"
+      },
+      "3": {
+        "name": "PC14",
+        "role": "bidirectional"
+      },
+      "4": {
+        "name": "PC15",
+        "role": "bidirectional"
+      },
+      "5": {
+        "name": "PH0",
+        "role": "bidirectional"
+      },
+      "6": {
+        "name": "PH1",
+        "role": "bidirectional"
+      },
+      "7": {
+        "name": "NRST",
+        "role": "input"
+      },
+      "8": {
+        "name": "VSSA",
+        "role": "power_in"
+      },
+      "9": {
+        "name": "VDDA",
+        "role": "power_in"
+      },
+      "10": {
+        "name": "PA0",
+        "role": "bidirectional"
+      },
+      "11": {
+        "name": "PA1",
+        "role": "bidirectional"
+      },
+      "12": {
+        "name": "PA2",
+        "role": "bidirectional"
+      },
+      "13": {
+        "name": "PA3",
+        "role": "bidirectional"
+      },
+      "14": {
+        "name": "PA4",
+        "role": "bidirectional"
+      },
+      "15": {
+        "name": "PA5",
+        "role": "bidirectional"
+      },
+      "16": {
+        "name": "PA6",
+        "role": "bidirectional"
+      },
+      "17": {
+        "name": "PA7",
+        "role": "bidirectional"
+      },
+      "18": {
+        "name": "PB0",
+        "role": "bidirectional"
+      },
+      "19": {
+        "name": "PB1",
+        "role": "bidirectional"
+      },
+      "20": {
+        "name": "PB2",
+        "role": "bidirectional"
+      },
+      "21": {
+        "name": "PB10",
+        "role": "bidirectional"
+      },
+      "22": {
+        "name": "VCAP1",
+        "role": "power_out"
+      },
+      "23": {
+        "name": "VSS",
+        "role": "power_in"
+      },
+      "24": {
+        "name": "VDD",
+        "role": "power_in"
+      },
+      "25": {
+        "name": "PB12",
+        "role": "bidirectional"
+      },
+      "26": {
+        "name": "PB13",
+        "role": "bidirectional"
+      },
+      "27": {
+        "name": "PB14",
+        "role": "bidirectional"
+      },
+      "28": {
+        "name": "PB15",
+        "role": "bidirectional"
+      },
+      "29": {
+        "name": "PA8",
+        "role": "bidirectional"
+      },
+      "30": {
+        "name": "PA9",
+        "role": "bidirectional"
+      },
+      "31": {
+        "name": "PA10",
+        "role": "bidirectional"
+      },
+      "32": {
+        "name": "PA11",
+        "role": "bidirectional"
+      },
+      "33": {
+        "name": "PA12",
+        "role": "bidirectional"
+      },
+      "34": {
+        "name": "PA13",
+        "role": "bidirectional"
+      },
+      "35": {
+        "name": "VSS",
+        "role": "passive"
+      },
+      "36": {
+        "name": "VDD",
+        "role": "power_in"
+      },
+      "37": {
+        "name": "PA14",
+        "role": "bidirectional"
+      },
+      "38": {
+        "name": "PA15",
+        "role": "bidirectional"
+      },
+      "39": {
+        "name": "PB3",
+        "role": "bidirectional"
+      },
+      "40": {
+        "name": "PB4",
+        "role": "bidirectional"
+      },
+      "41": {
+        "name": "PB5",
+        "role": "bidirectional"
+      },
+      "42": {
+        "name": "PB6",
+        "role": "bidirectional"
+      },
+      "43": {
+        "name": "PB7",
+        "role": "bidirectional"
+      },
+      "44": {
+        "name": "BOOT0",
+        "role": "input"
+      },
+      "45": {
+        "name": "PB8",
+        "role": "bidirectional"
+      },
+      "46": {
+        "name": "PB9",
+        "role": "bidirectional"
+      },
+      "47": {
+        "name": "VSS",
+        "role": "passive"
+      },
+      "48": {
+        "name": "VDD",
+        "role": "power_in"
+      },
+      "49": {
+        "name": "VSS",
+        "role": "passive"
+      }
+    },
+    "description": "Microcontroladores ARM (MCU) STM32 Dyn Eff MCU 512 K 100 MHz CPU"
   },
   {
     "id": "RP2040",
@@ -215,16 +1310,31 @@
     "kicad_footprint": "Package_DFN_QFN:QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm",
     "footprint_info": {
       "package": "QFN-56",
-      "dimensions_mm": [7.0, 7.0, 0.9],
-      "pin_count": 56,
+      "dimensions_mm": [
+        7.0,
+        7.0,
+        0.9
+      ],
+      "pin_count": 57,
       "mounting_type": "SMD",
-      "thermal_pad": true
+      "thermal_pad": true,
+      "verified_source": "KiCad:Package_DFN_QFN.pretty/QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm.kicad_mod",
+      "courtyard_mm": [
+        8.26,
+        8.26
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
       "voltage_range": "1.8V - 3.3V",
       "max_current_a": 0.3,
-      "interface_bus": ["USB 1.1", "SPI", "I2C", "UART", "PIO"],
+      "interface_bus": [
+        "USB 1.1",
+        "SPI",
+        "I2C",
+        "UART",
+        "PIO"
+      ],
       "cpu": "Dual ARM Cortex-M0+ @ 133MHz"
     },
     "params": {
@@ -237,9 +1347,270 @@
       "cpu_cores": 2
     },
     "alternatives": [
-      {"id": "ESP32-S3-WROOM-1", "reason": "Upgrade for wireless WiFi/BT projects"}
+      {
+        "id": "ESP32-S3-WROOM-1",
+        "reason": "Upgrade for wireless WiFi/BT projects"
+      }
     ],
-    "notes": "Microcontrolador Dual Cortex-M0+ con 8 bloques PIO programables."
+    "notes": "Microcontrolador Dual Cortex-M0+ con 8 bloques PIO programables.",
+    "mpn": "SC0914(7)",
+    "manufacturer_pn_variants": [
+      "RP2040",
+      "SC0914(13)"
+    ],
+    "sourcing": {
+      "lcsc": "C2040",
+      "digikey": "",
+      "mouser": "358-SC09147",
+      "pcbway_quotes": [],
+      "price_tiers": [
+        {
+          "qty": 1,
+          "price": 0.71
+        },
+        {
+          "qty": 500,
+          "price": 0.71
+        }
+      ],
+      "unit_price": 0.71,
+      "currency": "EUR",
+      "stock": 30657,
+      "lead_time_days": 112,
+      "rohs": "RoHS Compliant",
+      "checked_at": "2026-12-12T01:20:17+00:00"
+    },
+    "pins": {
+      "1": {
+        "name": "IOVDD",
+        "role": "power_in"
+      },
+      "2": {
+        "name": "GPIO0",
+        "role": "bidirectional"
+      },
+      "3": {
+        "name": "GPIO1",
+        "role": "bidirectional"
+      },
+      "4": {
+        "name": "GPIO2",
+        "role": "bidirectional"
+      },
+      "5": {
+        "name": "GPIO3",
+        "role": "bidirectional"
+      },
+      "6": {
+        "name": "GPIO4",
+        "role": "bidirectional"
+      },
+      "7": {
+        "name": "GPIO5",
+        "role": "bidirectional"
+      },
+      "8": {
+        "name": "GPIO6",
+        "role": "bidirectional"
+      },
+      "9": {
+        "name": "GPIO7",
+        "role": "bidirectional"
+      },
+      "10": {
+        "name": "IOVDD",
+        "role": "passive"
+      },
+      "11": {
+        "name": "GPIO8",
+        "role": "bidirectional"
+      },
+      "12": {
+        "name": "GPIO9",
+        "role": "bidirectional"
+      },
+      "13": {
+        "name": "GPIO10",
+        "role": "bidirectional"
+      },
+      "14": {
+        "name": "GPIO11",
+        "role": "bidirectional"
+      },
+      "15": {
+        "name": "GPIO12",
+        "role": "bidirectional"
+      },
+      "16": {
+        "name": "GPIO13",
+        "role": "bidirectional"
+      },
+      "17": {
+        "name": "GPIO14",
+        "role": "bidirectional"
+      },
+      "18": {
+        "name": "GPIO15",
+        "role": "bidirectional"
+      },
+      "19": {
+        "name": "TESTEN",
+        "role": "input"
+      },
+      "20": {
+        "name": "XIN",
+        "role": "input"
+      },
+      "21": {
+        "name": "XOUT",
+        "role": "output"
+      },
+      "22": {
+        "name": "IOVDD",
+        "role": "passive"
+      },
+      "23": {
+        "name": "DVDD",
+        "role": "power_in"
+      },
+      "24": {
+        "name": "SWCLK",
+        "role": "input"
+      },
+      "25": {
+        "name": "SWDIO",
+        "role": "bidirectional"
+      },
+      "26": {
+        "name": "RUN",
+        "role": "input"
+      },
+      "27": {
+        "name": "GPIO16",
+        "role": "bidirectional"
+      },
+      "28": {
+        "name": "GPIO17",
+        "role": "bidirectional"
+      },
+      "29": {
+        "name": "GPIO18",
+        "role": "bidirectional"
+      },
+      "30": {
+        "name": "GPIO19",
+        "role": "bidirectional"
+      },
+      "31": {
+        "name": "GPIO20",
+        "role": "bidirectional"
+      },
+      "32": {
+        "name": "GPIO21",
+        "role": "bidirectional"
+      },
+      "33": {
+        "name": "IOVDD",
+        "role": "passive"
+      },
+      "34": {
+        "name": "GPIO22",
+        "role": "bidirectional"
+      },
+      "35": {
+        "name": "GPIO23",
+        "role": "bidirectional"
+      },
+      "36": {
+        "name": "GPIO24",
+        "role": "bidirectional"
+      },
+      "37": {
+        "name": "GPIO25",
+        "role": "bidirectional"
+      },
+      "38": {
+        "name": "GPIO26/ADC0",
+        "role": "bidirectional"
+      },
+      "39": {
+        "name": "GPIO27/ADC1",
+        "role": "bidirectional"
+      },
+      "40": {
+        "name": "GPIO28/ADC2",
+        "role": "bidirectional"
+      },
+      "41": {
+        "name": "GPIO29/ADC3",
+        "role": "bidirectional"
+      },
+      "42": {
+        "name": "IOVDD",
+        "role": "passive"
+      },
+      "43": {
+        "name": "ADC_AVDD",
+        "role": "power_in"
+      },
+      "44": {
+        "name": "VREG_VIN",
+        "role": "power_in"
+      },
+      "45": {
+        "name": "VREG_VOUT",
+        "role": "power_out"
+      },
+      "46": {
+        "name": "USB_DM",
+        "role": "bidirectional"
+      },
+      "47": {
+        "name": "USB_DP",
+        "role": "bidirectional"
+      },
+      "48": {
+        "name": "USB_VDD",
+        "role": "power_in"
+      },
+      "49": {
+        "name": "IOVDD",
+        "role": "passive"
+      },
+      "50": {
+        "name": "DVDD",
+        "role": "passive"
+      },
+      "51": {
+        "name": "QSPI_SD3",
+        "role": "bidirectional"
+      },
+      "52": {
+        "name": "QSPI_SCLK",
+        "role": "output"
+      },
+      "53": {
+        "name": "QSPI_SD0",
+        "role": "bidirectional"
+      },
+      "54": {
+        "name": "QSPI_SD2",
+        "role": "bidirectional"
+      },
+      "55": {
+        "name": "QSPI_SD1",
+        "role": "bidirectional"
+      },
+      "56": {
+        "name": "~QSPI_SS",
+        "role": "output"
+      },
+      "57": {
+        "name": "GND",
+        "role": "power_in"
+      }
+    },
+    "description": "Microcontroladores ARM (MCU) IC RP2040 (RP2B2) T&R, 500 (7\" reel)"
   },
   {
     "id": "ATmega328P",
@@ -249,20 +1620,33 @@
     "manufacturer": "Microchip",
     "jlcpcb_part": "C14877",
     "datasheet": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega328P-DS.pdf",
-    "kicad_symbol": "MCU_Microchip_ATmega:ATmega328P-AU",
+    "kicad_symbol": "MCU_Microchip_ATmega:ATmega328P-A",
     "kicad_footprint": "Package_QFP:TQFP-32_7x7mm_P0.8mm",
     "footprint_info": {
       "package": "TQFP-32",
-      "dimensions_mm": [7.0, 7.0, 1.0],
+      "dimensions_mm": [
+        7.0,
+        7.0,
+        1.0
+      ],
       "pin_count": 32,
       "mounting_type": "SMD",
-      "thermal_pad": false
+      "thermal_pad": false,
+      "verified_source": "KiCad:Package_QFP.pretty/TQFP-32_7x7mm_P0.8mm.kicad_mod",
+      "courtyard_mm": [
+        10.3,
+        10.3
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
       "voltage_range": "1.8V - 5.5V",
       "max_current_a": 0.2,
-      "interface_bus": ["SPI", "I2C", "USART"],
+      "interface_bus": [
+        "SPI",
+        "I2C",
+        "USART"
+      ],
       "cpu": "8-bit AVR RISC @ 20MHz"
     },
     "params": {
@@ -275,9 +1659,170 @@
       "cpu_cores": 1
     },
     "alternatives": [
-      {"id": "ATTiny85", "reason": "Smaller 8-pin alternative for ultra-compact circuits"}
+      {
+        "id": "ATTiny85",
+        "reason": "Smaller 8-pin alternative for ultra-compact circuits"
+      }
     ],
-    "notes": "MCU clásico de 8 bits para sistemas Arduino Uno/Nano."
+    "notes": "MCU clásico de 8 bits para sistemas Arduino Uno/Nano.",
+    "mpn": "ATMEGA328P-AU",
+    "sourcing": {
+      "lcsc": "C14877",
+      "digikey": "",
+      "mouser": "556-ATMEGA328P-AU",
+      "pcbway_quotes": [],
+      "price_tiers": [
+        {
+          "qty": 1,
+          "price": 2.36
+        },
+        {
+          "qty": 25,
+          "price": 2.17
+        },
+        {
+          "qty": 100,
+          "price": 1.95
+        }
+      ],
+      "unit_price": 2.36,
+      "currency": "EUR",
+      "stock": 12516,
+      "lead_time_days": 63,
+      "rohs": "RoHS Compliant",
+      "checked_at": "2026-12-12T01:20:19+00:00"
+    },
+    "pins": {
+      "1": {
+        "name": "PD3",
+        "role": "bidirectional"
+      },
+      "2": {
+        "name": "PD4",
+        "role": "bidirectional"
+      },
+      "3": {
+        "name": "GND",
+        "role": "power_in"
+      },
+      "4": {
+        "name": "VCC",
+        "role": "power_in"
+      },
+      "5": {
+        "name": "GND",
+        "role": "passive"
+      },
+      "6": {
+        "name": "VCC",
+        "role": "passive"
+      },
+      "7": {
+        "name": "XTAL1/PB6",
+        "role": "bidirectional"
+      },
+      "8": {
+        "name": "XTAL2/PB7",
+        "role": "bidirectional"
+      },
+      "9": {
+        "name": "PD5",
+        "role": "bidirectional"
+      },
+      "10": {
+        "name": "PD6",
+        "role": "bidirectional"
+      },
+      "11": {
+        "name": "PD7",
+        "role": "bidirectional"
+      },
+      "12": {
+        "name": "PB0",
+        "role": "bidirectional"
+      },
+      "13": {
+        "name": "PB1",
+        "role": "bidirectional"
+      },
+      "14": {
+        "name": "PB2",
+        "role": "bidirectional"
+      },
+      "15": {
+        "name": "PB3",
+        "role": "bidirectional"
+      },
+      "16": {
+        "name": "PB4",
+        "role": "bidirectional"
+      },
+      "17": {
+        "name": "PB5",
+        "role": "bidirectional"
+      },
+      "18": {
+        "name": "AVCC",
+        "role": "power_in"
+      },
+      "19": {
+        "name": "ADC6",
+        "role": "input"
+      },
+      "20": {
+        "name": "AREF",
+        "role": "passive"
+      },
+      "21": {
+        "name": "GND",
+        "role": "passive"
+      },
+      "22": {
+        "name": "ADC7",
+        "role": "input"
+      },
+      "23": {
+        "name": "PC0",
+        "role": "bidirectional"
+      },
+      "24": {
+        "name": "PC1",
+        "role": "bidirectional"
+      },
+      "25": {
+        "name": "PC2",
+        "role": "bidirectional"
+      },
+      "26": {
+        "name": "PC3",
+        "role": "bidirectional"
+      },
+      "27": {
+        "name": "PC4",
+        "role": "bidirectional"
+      },
+      "28": {
+        "name": "PC5",
+        "role": "bidirectional"
+      },
+      "29": {
+        "name": "~RESET/PC6",
+        "role": "bidirectional"
+      },
+      "30": {
+        "name": "PD0",
+        "role": "bidirectional"
+      },
+      "31": {
+        "name": "PD1",
+        "role": "bidirectional"
+      },
+      "32": {
+        "name": "PD2",
+        "role": "bidirectional"
+      }
+    },
+    "description": "Microcontroladores (MCU) de 8 bits 32KB In-system Flash 20MHz 1.8V-5.5V"
   },
   {
     "id": "ATTiny85",
@@ -287,20 +1832,32 @@
     "manufacturer": "Microchip",
     "jlcpcb_part": "C14867",
     "datasheet": "https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-2586-AVR-8-bit-Microcontroller-ATtiny25-ATtiny45-ATtiny85_Datasheet.pdf",
-    "kicad_symbol": "MCU_Microchip_ATtiny:ATtiny85-20SU",
+    "kicad_symbol": "MCU_Microchip_ATtiny:ATtiny85-20S",
     "kicad_footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
     "footprint_info": {
       "package": "SOIC-8",
-      "dimensions_mm": [3.9, 4.9, 1.75],
+      "dimensions_mm": [
+        3.9,
+        4.9,
+        1.75
+      ],
       "pin_count": 8,
       "mounting_type": "SMD",
-      "thermal_pad": false
+      "thermal_pad": false,
+      "verified_source": "KiCad:Package_SO.pretty/SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod",
+      "courtyard_mm": [
+        7.4,
+        5.4
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
       "voltage_range": "2.7V - 5.5V",
       "max_current_a": 0.05,
-      "interface_bus": ["USI (SPI/I2C)", "ADC"],
+      "interface_bus": [
+        "USI (SPI/I2C)",
+        "ADC"
+      ],
       "cpu": "8-bit AVR @ 20MHz"
     },
     "params": {
@@ -313,9 +1870,74 @@
       "cpu_cores": 1
     },
     "alternatives": [
-      {"id": "ATmega328P", "reason": "More GPIO pins and hardware UART"}
+      {
+        "id": "ATmega328P",
+        "reason": "More GPIO pins and hardware UART"
+      }
     ],
-    "notes": "Microcontrolador de 8 pines ultracompacto para tareas simples."
+    "notes": "Microcontrolador de 8 pines ultracompacto para tareas simples.",
+    "mpn": "ATTINY85-20SU",
+    "sourcing": {
+      "lcsc": "C14867",
+      "digikey": "",
+      "mouser": "556-ATTINY85-20SU",
+      "pcbway_quotes": [],
+      "price_tiers": [
+        {
+          "qty": 1,
+          "price": 1.33
+        },
+        {
+          "qty": 25,
+          "price": 1.23
+        },
+        {
+          "qty": 90,
+          "price": 1.11
+        }
+      ],
+      "unit_price": 1.33,
+      "currency": "EUR",
+      "stock": 8451,
+      "lead_time_days": 53,
+      "rohs": "RoHS Compliant",
+      "checked_at": "2026-12-12T01:20:21+00:00"
+    },
+    "pins": {
+      "1": {
+        "name": "~RESET/PB5",
+        "role": "bidirectional"
+      },
+      "2": {
+        "name": "XTAL1/PB3",
+        "role": "bidirectional"
+      },
+      "3": {
+        "name": "XTAL2/PB4",
+        "role": "bidirectional"
+      },
+      "4": {
+        "name": "GND",
+        "role": "power_in"
+      },
+      "5": {
+        "name": "AREF/PB0",
+        "role": "bidirectional"
+      },
+      "6": {
+        "name": "PB1",
+        "role": "bidirectional"
+      },
+      "7": {
+        "name": "PB2",
+        "role": "bidirectional"
+      },
+      "8": {
+        "name": "VCC",
+        "role": "power_in"
+      }
+    },
+    "description": "Microcontroladores (MCU) de 8 bits AVR 8K FLSH 512B EE 512B SRAM ADC 5V"
   },
   {
     "id": "CC1101_MODULE",
@@ -323,22 +1945,33 @@
     "family": "CC1101",
     "subcategory": "sub_ghz_rf",
     "manufacturer": "Texas Instruments",
-    "jlcpcb_part": "C99000",
+    "jlcpcb_part": "",
     "datasheet": "https://www.ti.com/lit/ds/symlink/cc1101.pdf",
-    "kicad_symbol": "RF_Module:CC1101_Module",
-    "kicad_footprint": "RF_Module:CC1101_Module",
+    "kicad_symbol": "Connector_Generic:Conn_02x04_Odd_Even",
+    "kicad_footprint": "Connector_PinSocket_2.54mm:PinSocket_2x04_P2.54mm_Vertical",
     "footprint_info": {
       "package": "Module-8",
-      "dimensions_mm": [12.0, 18.0, 2.5],
+      "dimensions_mm": [
+        12.0,
+        18.0,
+        2.5
+      ],
       "pin_count": 8,
-      "mounting_type": "SMD",
-      "thermal_pad": false
+      "mounting_type": "THT",
+      "thermal_pad": false,
+      "verified_source": "KiCad:Connector_PinSocket_2.54mm.pretty/PinSocket_2x04_P2.54mm_Vertical.kicad_mod",
+      "courtyard_mm": [
+        6.08,
+        11.16
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
       "voltage_range": "1.8V - 3.6V",
       "frequency": "300MHz - 928MHz Sub-1GHz",
-      "interface_bus": ["SPI"]
+      "interface_bus": [
+        "SPI"
+      ]
     },
     "params": {
       "vcc_min_v": 1.8,
@@ -347,9 +1980,53 @@
       "freq_sub_ghz": true
     },
     "alternatives": [
-      {"id": "NRF24L01_MODULE", "reason": "Alternative 2.4GHz GFSK transceiver"}
+      {
+        "id": "NRF24L01_MODULE",
+        "reason": "Alternative 2.4GHz GFSK transceiver"
+      }
     ],
-    "notes": "Módulo Transceptor Sub-1GHz para radiofrecuencia (315/433/868/915 MHz)."
+    "notes": "Sub-1GHz 8-pin module carrier (2x4 2.54mm socket, e.g. Wurth 61300821121 / C2897384); placeholder C99000 removed.",
+    "mpn": "CC1101",
+    "sourcing": {
+      "lcsc": "",
+      "digikey": "",
+      "mouser": "",
+      "pcbway_quotes": []
+    },
+    "pins": {
+      "1": {
+        "name": "VCC",
+        "role": "unspecified"
+      },
+      "2": {
+        "name": "GND",
+        "role": "unspecified"
+      },
+      "3": {
+        "name": "MOSI",
+        "role": "unspecified"
+      },
+      "4": {
+        "name": "SCLK",
+        "role": "unspecified"
+      },
+      "5": {
+        "name": "MISO",
+        "role": "unspecified"
+      },
+      "6": {
+        "name": "GDO2",
+        "role": "unspecified"
+      },
+      "7": {
+        "name": "GDO0",
+        "role": "unspecified"
+      },
+      "8": {
+        "name": "CSN",
+        "role": "unspecified"
+      }
+    }
   },
   {
     "id": "NRF24L01_MODULE",
@@ -357,22 +2034,33 @@
     "family": "NRF24",
     "subcategory": "2.4ghz_rf",
     "manufacturer": "Nordic Semiconductor",
-    "jlcpcb_part": "C99001",
+    "jlcpcb_part": "",
     "datasheet": "https://infocenter.nordicsemi.com/pdf/nRF24L01P_PS_v1.0.pdf",
-    "kicad_symbol": "RF_Module:NRF24L01_Module",
-    "kicad_footprint": "RF_Module:NRF24L01_Module",
+    "kicad_symbol": "RF:NRF24L01_Breakout",
+    "kicad_footprint": "RF_Module:nRF24L01_Breakout",
     "footprint_info": {
       "package": "Module-8",
-      "dimensions_mm": [15.0, 29.0, 2.5],
+      "dimensions_mm": [
+        15.0,
+        29.0,
+        2.5
+      ],
       "pin_count": 8,
-      "mounting_type": "SMD",
-      "thermal_pad": false
+      "mounting_type": "THT",
+      "thermal_pad": false,
+      "verified_source": "KiCad:RF_Module.pretty/nRF24L01_Breakout.kicad_mod",
+      "courtyard_mm": [
+        29.5,
+        15.75
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
       "voltage_range": "1.9V - 3.6V",
       "frequency": "2.4GHz ISM Band",
-      "interface_bus": ["SPI"]
+      "interface_bus": [
+        "SPI"
+      ]
     },
     "params": {
       "vcc_min_v": 1.9,
@@ -381,9 +2069,53 @@
       "freq_24ghz": true
     },
     "alternatives": [
-      {"id": "CC1101_MODULE", "reason": "Sub-1GHz alternative for long range"}
+      {
+        "id": "CC1101_MODULE",
+        "reason": "Sub-1GHz alternative for long range"
+      }
     ],
-    "notes": "Transceptor 2.4GHz ISM con protocolo ShockBurst™ integrado."
+    "notes": "2.4GHz 8-pin transceiver breakout (2x4 2.54mm socket); placeholder C99001 removed.",
+    "mpn": "NRF24L01+",
+    "sourcing": {
+      "lcsc": "",
+      "digikey": "",
+      "mouser": "",
+      "pcbway_quotes": []
+    },
+    "pins": {
+      "1": {
+        "name": "GND",
+        "role": "unspecified"
+      },
+      "2": {
+        "name": "VCC",
+        "role": "unspecified"
+      },
+      "3": {
+        "name": "CE",
+        "role": "unspecified"
+      },
+      "4": {
+        "name": "CSN",
+        "role": "unspecified"
+      },
+      "5": {
+        "name": "SCK",
+        "role": "unspecified"
+      },
+      "6": {
+        "name": "MOSI",
+        "role": "unspecified"
+      },
+      "7": {
+        "name": "MISO",
+        "role": "unspecified"
+      },
+      "8": {
+        "name": "IRQ",
+        "role": "unspecified"
+      }
+    }
   },
   {
     "id": "AMS1117-3.3",
@@ -397,10 +2129,19 @@
     "kicad_footprint": "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
     "footprint_info": {
       "package": "SOT-223",
-      "dimensions_mm": [3.5, 6.5, 1.8],
-      "pin_count": 4,
+      "dimensions_mm": [
+        3.5,
+        6.5,
+        1.8
+      ],
+      "pin_count": 3,
       "mounting_type": "SMD",
-      "thermal_pad": true
+      "thermal_pad": true,
+      "verified_source": "KiCad:Package_TO_SOT_SMD.pretty/SOT-223-3_TabPin2.kicad_mod",
+      "courtyard_mm": [
+        8.8,
+        7.2
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
@@ -417,10 +2158,53 @@
       "dropout_v": 1.1
     },
     "alternatives": [
-      {"id": "AP2112K-3.3", "reason": "Ultra-low dropout (250mV) replacement in SOT-23-5 for battery power"},
-      {"id": "ME6211C33M5G", "reason": "Low-noise 500mA LDO alternative"}
+      {
+        "id": "AP2112K-3.3",
+        "reason": "Ultra-low dropout (250mV) replacement in SOT-23-5 for battery power"
+      },
+      {
+        "id": "ME6211C33M5G",
+        "reason": "Low-noise 500mA LDO alternative"
+      }
     ],
-    "notes": "Regulador LDO estándar de 3.3V hasta 1A con pestaña de disipación térmica SOT-223."
+    "notes": "Regulador LDO estándar de 3.3V hasta 1A con pestaña de disipación térmica SOT-223.",
+    "mpn": "AMS1117-3.3",
+    "sourcing": {
+      "lcsc": "C6186",
+      "digikey": "",
+      "mouser": "",
+      "pcbway_quotes": [
+        {
+          "quote_id": "T-2Y11W644080A",
+          "date": "2026-08-31",
+          "build_qty": 20,
+          "item_no": 23,
+          "designator": "U1",
+          "line_qty": 1,
+          "mpn_quoted": "AMS1117-3.3",
+          "vendor_part": "C6186",
+          "unit_price": 0.041,
+          "currency": "USD",
+          "mount": "SMT",
+          "lead_time": "16-18 days",
+          "note": ""
+        }
+      ]
+    },
+    "pins": {
+      "1": {
+        "name": "GND",
+        "role": "power_in"
+      },
+      "2": {
+        "name": "VO",
+        "role": "power_out"
+      },
+      "3": {
+        "name": "VI",
+        "role": "power_in"
+      }
+    }
   },
   {
     "id": "AMS1117-5.0",
@@ -434,10 +2218,19 @@
     "kicad_footprint": "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
     "footprint_info": {
       "package": "SOT-223",
-      "dimensions_mm": [3.5, 6.5, 1.8],
-      "pin_count": 4,
+      "dimensions_mm": [
+        3.5,
+        6.5,
+        1.8
+      ],
+      "pin_count": 3,
       "mounting_type": "SMD",
-      "thermal_pad": true
+      "thermal_pad": true,
+      "verified_source": "KiCad:Package_TO_SOT_SMD.pretty/SOT-223-3_TabPin2.kicad_mod",
+      "courtyard_mm": [
+        8.8,
+        7.2
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
@@ -453,9 +2246,33 @@
       "iout_max_a": 1.0
     },
     "alternatives": [
-      {"id": "LM2596S-5.0", "reason": "High-efficiency 3A switching regulator alternative"}
+      {
+        "id": "LM2596S-5.0",
+        "reason": "High-efficiency 3A switching regulator alternative"
+      }
     ],
-    "notes": "Regulador lineal LDO 5.0V 1A SOT-223."
+    "notes": "Regulador lineal LDO 5.0V 1A SOT-223.",
+    "mpn": "AMS1117-5.0",
+    "sourcing": {
+      "lcsc": "C6187",
+      "digikey": "",
+      "mouser": "",
+      "pcbway_quotes": []
+    },
+    "pins": {
+      "1": {
+        "name": "GND",
+        "role": "power_in"
+      },
+      "2": {
+        "name": "VO",
+        "role": "power_out"
+      },
+      "3": {
+        "name": "VI",
+        "role": "power_in"
+      }
+    }
   },
   {
     "id": "AP2112K-3.3",
@@ -469,10 +2286,19 @@
     "kicad_footprint": "Package_TO_SOT_SMD:SOT-23-5",
     "footprint_info": {
       "package": "SOT-23-5",
-      "dimensions_mm": [1.6, 2.9, 1.1],
+      "dimensions_mm": [
+        1.6,
+        2.9,
+        1.1
+      ],
       "pin_count": 5,
       "mounting_type": "SMD",
-      "thermal_pad": false
+      "thermal_pad": false,
+      "verified_source": "KiCad:Package_TO_SOT_SMD.pretty/SOT-23-5.kicad_mod",
+      "courtyard_mm": [
+        4.1,
+        3.4
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
@@ -489,9 +2315,85 @@
       "dropout_v": 0.25
     },
     "alternatives": [
-      {"id": "AMS1117-3.3", "reason": "Higher current (1A) but higher dropout (1.1V)"}
+      {
+        "id": "AMS1117-3.3",
+        "reason": "Higher current (1A) but higher dropout (1.1V)"
+      }
     ],
-    "notes": "LDO de ultra bajo dropout (250mV @ 600mA) con pin de Enable (EN), ideal para alimentación por batería."
+    "notes": "LDO de ultra bajo dropout (250mV @ 600mA) con pin de Enable (EN), ideal para alimentación por batería.",
+    "mpn": "AP2112K-3.3TRG1",
+    "manufacturer_pn_variants": [
+      "AP2112K-3.3"
+    ],
+    "sourcing": {
+      "lcsc": "C52346",
+      "digikey": "",
+      "mouser": "621-AP2112K-3.3TRG1",
+      "pcbway_quotes": [],
+      "price_tiers": [
+        {
+          "qty": 1,
+          "price": 0.249
+        },
+        {
+          "qty": 10,
+          "price": 0.166
+        },
+        {
+          "qty": 25,
+          "price": 0.141
+        },
+        {
+          "qty": 100,
+          "price": 0.125
+        },
+        {
+          "qty": 250,
+          "price": 0.12
+        },
+        {
+          "qty": 500,
+          "price": 0.116
+        },
+        {
+          "qty": 1000,
+          "price": 0.112
+        },
+        {
+          "qty": 3000,
+          "price": 0.091
+        }
+      ],
+      "unit_price": 0.249,
+      "currency": "EUR",
+      "stock": 202183,
+      "lead_time_days": 168,
+      "rohs": "RoHS Compliant",
+      "checked_at": "2026-12-12T01:20:31+00:00"
+    },
+    "pins": {
+      "1": {
+        "name": "VIN",
+        "role": "power_in"
+      },
+      "2": {
+        "name": "GND",
+        "role": "power_in"
+      },
+      "3": {
+        "name": "EN",
+        "role": "input"
+      },
+      "4": {
+        "name": "NC",
+        "role": "no_connect"
+      },
+      "5": {
+        "name": "VOUT",
+        "role": "power_out"
+      }
+    },
+    "description": "Reguladores de voltaje LDO 600mA CMOS LDO 50mA 3.3V 250mV"
   },
   {
     "id": "ME6211C33M5G",
@@ -501,14 +2403,23 @@
     "manufacturer": "Microne",
     "jlcpcb_part": "C82942",
     "datasheet": "https://www.microne.com.cn/upload/file/20210323/ME6211.pdf",
-    "kicad_symbol": "Regulator_Linear:ME6211C33M5G",
+    "kicad_symbol": "Regulator_Linear:ME6211C33M5",
     "kicad_footprint": "Package_TO_SOT_SMD:SOT-23-5",
     "footprint_info": {
       "package": "SOT-23-5",
-      "dimensions_mm": [1.6, 2.9, 1.1],
+      "dimensions_mm": [
+        1.6,
+        2.9,
+        1.1
+      ],
       "pin_count": 5,
       "mounting_type": "SMD",
-      "thermal_pad": false
+      "thermal_pad": false,
+      "verified_source": "KiCad:Package_TO_SOT_SMD.pretty/SOT-23-5.kicad_mod",
+      "courtyard_mm": [
+        4.1,
+        3.4
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
@@ -525,9 +2436,41 @@
       "iout_max_a": 0.5
     },
     "alternatives": [
-      {"id": "AP2112K-3.3", "reason": "Pin-compatible 600mA low dropout LDO"}
+      {
+        "id": "AP2112K-3.3",
+        "reason": "Pin-compatible 600mA low dropout LDO"
+      }
     ],
-    "notes": "Regulador LDO de alto PSRR y bajo ruido para alimentación de etapas RF y analógicas."
+    "notes": "Regulador LDO de alto PSRR y bajo ruido para alimentación de etapas RF y analógicas.",
+    "mpn": "ME6211C33M5G-N",
+    "sourcing": {
+      "lcsc": "C82942",
+      "digikey": "",
+      "mouser": "",
+      "pcbway_quotes": []
+    },
+    "pins": {
+      "1": {
+        "name": "V_{IN}",
+        "role": "power_in"
+      },
+      "2": {
+        "name": "V_{SS}",
+        "role": "power_in"
+      },
+      "3": {
+        "name": "CE",
+        "role": "input"
+      },
+      "4": {
+        "name": "NC",
+        "role": "no_connect"
+      },
+      "5": {
+        "name": "V_{OUT}",
+        "role": "power_out"
+      }
+    }
   },
   {
     "id": "LM2596S-5.0",
@@ -537,14 +2480,23 @@
     "manufacturer": "Texas Instruments",
     "jlcpcb_part": "C34737",
     "datasheet": "https://www.ti.com/lit/ds/symlink/lm2596.pdf",
-    "kicad_symbol": "Regulator_Switching:LM2596S-5.0",
+    "kicad_symbol": "Regulator_Switching:LM2596S-5",
     "kicad_footprint": "Package_TO_SOT_SMD:TO-263-5_TabPin3",
     "footprint_info": {
       "package": "TO-263-5",
-      "dimensions_mm": [10.16, 15.24, 4.5],
+      "dimensions_mm": [
+        10.16,
+        15.24,
+        4.5
+      ],
       "pin_count": 5,
       "mounting_type": "SMD",
-      "thermal_pad": true
+      "thermal_pad": true,
+      "verified_source": "KiCad:Package_TO_SOT_SMD.pretty/TO-263-5_TabPin3.kicad_mod",
+      "courtyard_mm": [
+        16.65,
+        11.3
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
@@ -561,9 +2513,82 @@
       "freq_khz": 150
     },
     "alternatives": [
-      {"id": "MP2307DN", "reason": "Smaller synchronous buck regulator"}
+      {
+        "id": "MP2307DN",
+        "reason": "Smaller synchronous buck regulator"
+      }
     ],
-    "notes": "Regulador Step-Down Buck conmutado hasta 3A para altas corrientes."
+    "notes": "Regulador Step-Down Buck conmutado hasta 3A para altas corrientes.",
+    "mpn": "LM2596S-5.0/NOPB",
+    "sourcing": {
+      "lcsc": "C34737",
+      "digikey": "",
+      "mouser": "926-LM2596S-5.0/NOPB",
+      "pcbway_quotes": [],
+      "price_tiers": [
+        {
+          "qty": 1,
+          "price": 6.85
+        },
+        {
+          "qty": 10,
+          "price": 5.21
+        },
+        {
+          "qty": 25,
+          "price": 4.78
+        },
+        {
+          "qty": 90,
+          "price": 4.47
+        },
+        {
+          "qty": 270,
+          "price": 4.32
+        },
+        {
+          "qty": 540,
+          "price": 4.2
+        },
+        {
+          "qty": 1035,
+          "price": 4.1
+        },
+        {
+          "qty": 2520,
+          "price": 4.09
+        }
+      ],
+      "unit_price": 6.85,
+      "currency": "EUR",
+      "stock": 7818,
+      "lead_time_days": 182,
+      "rohs": "RoHS Compliant By Exemption",
+      "checked_at": "2026-12-12T01:20:38+00:00"
+    },
+    "pins": {
+      "1": {
+        "name": "VIN",
+        "role": "power_in"
+      },
+      "2": {
+        "name": "OUT",
+        "role": "output"
+      },
+      "3": {
+        "name": "GND",
+        "role": "power_in"
+      },
+      "4": {
+        "name": "FB",
+        "role": "input"
+      },
+      "5": {
+        "name": "~ON/OFF",
+        "role": "input"
+      }
+    },
+    "description": "Reguladores de tensión de conmutación 150 KHZ 3A STEP-DOWN VLTG REG A 926-LM25 A 926-LM2596SX-5.0NOPB"
   },
   {
     "id": "MP2307DN",
@@ -577,10 +2602,19 @@
     "kicad_footprint": "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm",
     "footprint_info": {
       "package": "SOIC-8-EP",
-      "dimensions_mm": [3.9, 4.9, 1.7],
-      "pin_count": 8,
+      "dimensions_mm": [
+        3.9,
+        4.9,
+        1.7
+      ],
+      "pin_count": 9,
       "mounting_type": "SMD",
-      "thermal_pad": true
+      "thermal_pad": true,
+      "verified_source": "KiCad:Package_SO.pretty/SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm.kicad_mod",
+      "courtyard_mm": [
+        7.4,
+        5.4
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
@@ -595,9 +2629,102 @@
       "freq_khz": 340
     },
     "alternatives": [
-      {"id": "LM2596S-5.0", "reason": "Higher voltage 40V buck regulator"}
+      {
+        "id": "LM2596S-5.0",
+        "reason": "Higher voltage 40V buck regulator"
+      }
     ],
-    "notes": "Regulador síncrono Buck compacto de alta eficiencia (95%)."
+    "notes": "Regulador síncrono Buck compacto de alta eficiencia (95%).",
+    "mpn": "MP2307DN-LF-Z",
+    "sourcing": {
+      "lcsc": "C14256",
+      "digikey": "",
+      "mouser": "946-MP2307DNLFZ",
+      "pcbway_quotes": [],
+      "price_tiers": [
+        {
+          "qty": 1,
+          "price": 3.47
+        },
+        {
+          "qty": 10,
+          "price": 2.6
+        },
+        {
+          "qty": 25,
+          "price": 2.39
+        },
+        {
+          "qty": 100,
+          "price": 2.14
+        },
+        {
+          "qty": 250,
+          "price": 2.02
+        },
+        {
+          "qty": 500,
+          "price": 2.0
+        },
+        {
+          "qty": 1000,
+          "price": 1.89
+        },
+        {
+          "qty": 2500,
+          "price": 1.83
+        },
+        {
+          "qty": 5000,
+          "price": 1.79
+        }
+      ],
+      "unit_price": 3.47,
+      "currency": "EUR",
+      "stock": 7424,
+      "lead_time_days": 206,
+      "rohs": "RoHS Compliant",
+      "checked_at": "2026-12-12T01:20:40+00:00"
+    },
+    "pins": {
+      "1": {
+        "name": "BS",
+        "role": "passive"
+      },
+      "2": {
+        "name": "IN",
+        "role": "power_in"
+      },
+      "3": {
+        "name": "SW",
+        "role": "power_out"
+      },
+      "4": {
+        "name": "GND",
+        "role": "power_in"
+      },
+      "5": {
+        "name": "FB",
+        "role": "input"
+      },
+      "6": {
+        "name": "COMP",
+        "role": "passive"
+      },
+      "7": {
+        "name": "EN",
+        "role": "input"
+      },
+      "8": {
+        "name": "SS",
+        "role": "passive"
+      },
+      "9": {
+        "name": "EP_GND",
+        "role": "power_in"
+      }
+    },
+    "description": "Reguladores de tensión de conmutación 3A/23VSynchRectified Step-down Converter"
   },
   {
     "id": "MT3608",
@@ -611,10 +2738,19 @@
     "kicad_footprint": "Package_TO_SOT_SMD:SOT-23-6",
     "footprint_info": {
       "package": "SOT-23-6",
-      "dimensions_mm": [1.6, 2.9, 1.1],
+      "dimensions_mm": [
+        1.6,
+        2.9,
+        1.1
+      ],
       "pin_count": 6,
       "mounting_type": "SMD",
-      "thermal_pad": false
+      "thermal_pad": false,
+      "verified_source": "KiCad:Package_TO_SOT_SMD.pretty/SOT-23-6.kicad_mod",
+      "courtyard_mm": [
+        4.1,
+        3.4
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
@@ -629,7 +2765,40 @@
       "iout_max_a": 2.0
     },
     "alternatives": [],
-    "notes": "Convertidor elevador Boost conmutado a 1.2MHz para generar tensiones elevadas desde baterías."
+    "notes": "Convertidor elevador Boost conmutado a 1.2MHz para generar tensiones elevadas desde baterías.",
+    "mpn": "MT3608",
+    "sourcing": {
+      "lcsc": "C84817",
+      "digikey": "",
+      "mouser": "",
+      "pcbway_quotes": []
+    },
+    "pins": {
+      "1": {
+        "name": "SW",
+        "role": "passive"
+      },
+      "2": {
+        "name": "GND",
+        "role": "power_in"
+      },
+      "3": {
+        "name": "FB",
+        "role": "input"
+      },
+      "4": {
+        "name": "EN",
+        "role": "input"
+      },
+      "5": {
+        "name": "IN",
+        "role": "power_in"
+      },
+      "6": {
+        "name": "NC",
+        "role": "no_connect"
+      }
+    }
   },
   {
     "id": "TP4056",
@@ -639,14 +2808,23 @@
     "manufacturer": "TopPower",
     "jlcpcb_part": "C16581",
     "datasheet": "https://www.dorkbotpdx.org/files/TP4056.pdf",
-    "kicad_symbol": "Battery_Management:TP4056",
-    "kicad_footprint": "Package_SO:SOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm",
+    "kicad_symbol": "Battery_Management:TP4056-42-ESOP8",
+    "kicad_footprint": "Package_SO:HSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.1mm",
     "footprint_info": {
       "package": "SOP-8-EP",
-      "dimensions_mm": [3.9, 4.9, 1.75],
-      "pin_count": 8,
+      "dimensions_mm": [
+        3.9,
+        4.9,
+        1.75
+      ],
+      "pin_count": 9,
       "mounting_type": "SMD",
-      "thermal_pad": true
+      "thermal_pad": true,
+      "verified_source": "KiCad:Package_SO.pretty/HSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.1mm.kicad_mod",
+      "courtyard_mm": [
+        7.4,
+        5.4
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
@@ -660,7 +2838,52 @@
       "vfloat_v": 4.2
     },
     "alternatives": [],
-    "notes": "Cargador lineal completo de 1A para baterías de Ion de Litio / LiPo de 1 celda (4.2V)."
+    "notes": "Cargador lineal completo de 1A para baterías de Ion de Litio / LiPo de 1 celda (4.2V).",
+    "mpn": "TP4056",
+    "sourcing": {
+      "lcsc": "C16581",
+      "digikey": "",
+      "mouser": "",
+      "pcbway_quotes": []
+    },
+    "pins": {
+      "1": {
+        "name": "TEMP",
+        "role": "input"
+      },
+      "2": {
+        "name": "PROG",
+        "role": "passive"
+      },
+      "3": {
+        "name": "GND",
+        "role": "power_in"
+      },
+      "4": {
+        "name": "V_{CC}",
+        "role": "power_in"
+      },
+      "5": {
+        "name": "BAT",
+        "role": "power_out"
+      },
+      "6": {
+        "name": "~STDBY",
+        "role": "open_collector"
+      },
+      "7": {
+        "name": "~CHRG",
+        "role": "open_collector"
+      },
+      "8": {
+        "name": "CE",
+        "role": "input"
+      },
+      "9": {
+        "name": "EPAD",
+        "role": "passive"
+      }
+    }
   },
   {
     "id": "DW01A",
@@ -674,10 +2897,19 @@
     "kicad_footprint": "Package_TO_SOT_SMD:SOT-23-6",
     "footprint_info": {
       "package": "SOT-23-6",
-      "dimensions_mm": [1.6, 2.9, 1.1],
+      "dimensions_mm": [
+        1.6,
+        2.9,
+        1.1
+      ],
       "pin_count": 6,
       "mounting_type": "SMD",
-      "thermal_pad": false
+      "thermal_pad": false,
+      "verified_source": "KiCad:Package_TO_SOT_SMD.pretty/SOT-23-6.kicad_mod",
+      "courtyard_mm": [
+        4.1,
+        3.4
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
@@ -689,7 +2921,40 @@
       "v_overdischarge_v": 2.4
     },
     "alternatives": [],
-    "notes": "CI de protección contra sobrecarga, sobredescarga y cortocircuito para baterías Li-Ion acoplado con FS8205A."
+    "notes": "CI de protección contra sobrecarga, sobredescarga y cortocircuito para baterías Li-Ion acoplado con FS8205A.",
+    "mpn": "DW01A",
+    "sourcing": {
+      "lcsc": "C14207",
+      "digikey": "",
+      "mouser": "",
+      "pcbway_quotes": []
+    },
+    "pins": {
+      "1": {
+        "name": "OD",
+        "role": "output"
+      },
+      "2": {
+        "name": "CS",
+        "role": "input"
+      },
+      "3": {
+        "name": "OC",
+        "role": "output"
+      },
+      "5": {
+        "name": "VCC",
+        "role": "power_in"
+      },
+      "6": {
+        "name": "GND",
+        "role": "power_in"
+      },
+      "4": {
+        "name": "TD",
+        "role": "no_connect"
+      }
+    }
   },
   {
     "id": "FS8205A",
@@ -703,10 +2968,19 @@
     "kicad_footprint": "Package_SO:TSSOP-8_4.4x3mm_P0.65mm",
     "footprint_info": {
       "package": "TSSOP-8",
-      "dimensions_mm": [4.4, 3.0, 1.1],
+      "dimensions_mm": [
+        4.4,
+        3.0,
+        1.1
+      ],
       "pin_count": 8,
       "mounting_type": "SMD",
-      "thermal_pad": false
+      "thermal_pad": false,
+      "verified_source": "KiCad:Package_SO.pretty/TSSOP-8_4.4x3mm_P0.65mm.kicad_mod",
+      "courtyard_mm": [
+        7.7,
+        3.5
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
@@ -719,7 +2993,48 @@
       "id_max_a": 6.0
     },
     "alternatives": [],
-    "notes": "MOSFET doble Canal N de baja resistencia rDS(on) para corte de batería de protección Li-Ion."
+    "notes": "MOSFET doble Canal N de baja resistencia rDS(on) para corte de batería de protección Li-Ion.",
+    "mpn": "FS8205A",
+    "sourcing": {
+      "lcsc": "C16052",
+      "digikey": "",
+      "mouser": "",
+      "pcbway_quotes": []
+    },
+    "pins": {
+      "1": {
+        "name": "D1",
+        "role": "passive"
+      },
+      "2": {
+        "name": "S1",
+        "role": "passive"
+      },
+      "3": {
+        "name": "S1",
+        "role": "passive"
+      },
+      "4": {
+        "name": "G1",
+        "role": "input"
+      },
+      "5": {
+        "name": "G2",
+        "role": "input"
+      },
+      "6": {
+        "name": "S2",
+        "role": "passive"
+      },
+      "7": {
+        "name": "S2",
+        "role": "passive"
+      },
+      "8": {
+        "name": "D2",
+        "role": "passive"
+      }
+    }
   },
   {
     "id": "CH340G",
@@ -733,10 +3048,19 @@
     "kicad_footprint": "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm",
     "footprint_info": {
       "package": "SOIC-16",
-      "dimensions_mm": [3.9, 9.9, 1.75],
+      "dimensions_mm": [
+        3.9,
+        9.9,
+        1.75
+      ],
       "pin_count": 16,
       "mounting_type": "SMD",
-      "thermal_pad": false
+      "thermal_pad": false,
+      "verified_source": "KiCad:Package_SO.pretty/SOIC-16_3.9x9.9mm_P1.27mm.kicad_mod",
+      "courtyard_mm": [
+        7.4,
+        10.4
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
@@ -749,10 +3073,89 @@
       "baud_max": 2000000
     },
     "alternatives": [
-      {"id": "CH340C", "reason": "Pin-compatible version with internal crystal oscillator (no external 12MHz crystal needed)"},
-      {"id": "CP2102N", "reason": "Silicon Labs high performance USB-UART bridge"}
+      {
+        "id": "CH340C",
+        "reason": "Pin-compatible version with internal crystal oscillator (no external 12MHz crystal needed)"
+      },
+      {
+        "id": "CP2102N",
+        "reason": "Silicon Labs high performance USB-UART bridge"
+      }
     ],
-    "notes": "Puente USB a UART de 12MHz para programación serie de microcontroladores."
+    "notes": "Puente USB a UART de 12MHz para programación serie de microcontroladores.",
+    "mpn": "CH340G",
+    "sourcing": {
+      "lcsc": "C14267",
+      "digikey": "",
+      "mouser": "",
+      "pcbway_quotes": []
+    },
+    "pins": {
+      "1": {
+        "name": "GND",
+        "role": "unspecified"
+      },
+      "2": {
+        "name": "TXD",
+        "role": "unspecified"
+      },
+      "3": {
+        "name": "RXD",
+        "role": "unspecified"
+      },
+      "4": {
+        "name": "V3",
+        "role": "unspecified"
+      },
+      "5": {
+        "name": "D+",
+        "role": "unspecified"
+      },
+      "6": {
+        "name": "D-",
+        "role": "unspecified"
+      },
+      "7": {
+        "name": "XI",
+        "role": "unspecified"
+      },
+      "8": {
+        "name": "XO",
+        "role": "unspecified"
+      },
+      "9": {
+        "name": "CTS",
+        "role": "unspecified"
+      },
+      "10": {
+        "name": "DSR",
+        "role": "unspecified"
+      },
+      "11": {
+        "name": "RI",
+        "role": "unspecified"
+      },
+      "12": {
+        "name": "DCD",
+        "role": "unspecified"
+      },
+      "13": {
+        "name": "DTR",
+        "role": "unspecified"
+      },
+      "14": {
+        "name": "RTS",
+        "role": "unspecified"
+      },
+      "15": {
+        "name": "NC",
+        "role": "unspecified"
+      },
+      "16": {
+        "name": "VCC",
+        "role": "unspecified"
+      }
+    }
   },
   {
     "id": "CH340C",
@@ -763,13 +3166,22 @@
     "jlcpcb_part": "C84681",
     "datasheet": "http://www.wch-ic.com/downloads/file/5.html",
     "kicad_symbol": "Interface_USB:CH340C",
-    "kicad_footprint": "Package_SO:SOP-16_3.9x9.9mm_P1.27mm",
+    "kicad_footprint": "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm",
     "footprint_info": {
       "package": "SOP-16",
-      "dimensions_mm": [3.9, 9.9, 1.75],
+      "dimensions_mm": [
+        3.9,
+        9.9,
+        1.75
+      ],
       "pin_count": 16,
       "mounting_type": "SMD",
-      "thermal_pad": false
+      "thermal_pad": false,
+      "verified_source": "KiCad:Package_SO.pretty/SOIC-16_3.9x9.9mm_P1.27mm.kicad_mod",
+      "courtyard_mm": [
+        7.4,
+        10.4
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
@@ -781,9 +3193,85 @@
       "vcc_max_v": 5.0
     },
     "alternatives": [
-      {"id": "CH340G", "reason": "Requires external 12MHz crystal"}
+      {
+        "id": "CH340G",
+        "reason": "Requires external 12MHz crystal"
+      }
     ],
-    "notes": "Puente USB-UART con oscilador interno de cristal integrado (ahorra componentes externos)."
+    "notes": "Puente USB-UART con oscilador interno de cristal integrado (ahorra componentes externos).",
+    "mpn": "CH340C",
+    "sourcing": {
+      "lcsc": "C84681",
+      "digikey": "",
+      "mouser": "",
+      "pcbway_quotes": []
+    },
+    "pins": {
+      "1": {
+        "name": "GND",
+        "role": "power_in"
+      },
+      "2": {
+        "name": "TXD",
+        "role": "output"
+      },
+      "3": {
+        "name": "RXD",
+        "role": "input"
+      },
+      "4": {
+        "name": "V3",
+        "role": "power_out"
+      },
+      "5": {
+        "name": "UD+",
+        "role": "bidirectional"
+      },
+      "6": {
+        "name": "UD-",
+        "role": "bidirectional"
+      },
+      "7": {
+        "name": "NC",
+        "role": "no_connect"
+      },
+      "8": {
+        "name": "NC",
+        "role": "no_connect"
+      },
+      "9": {
+        "name": "~CTS",
+        "role": "input"
+      },
+      "10": {
+        "name": "~DSR",
+        "role": "input"
+      },
+      "11": {
+        "name": "~RI",
+        "role": "input"
+      },
+      "12": {
+        "name": "~DCD",
+        "role": "input"
+      },
+      "13": {
+        "name": "~DTR",
+        "role": "output"
+      },
+      "14": {
+        "name": "~RTS",
+        "role": "output"
+      },
+      "15": {
+        "name": "R232",
+        "role": "input"
+      },
+      "16": {
+        "name": "VCC",
+        "role": "power_in"
+      }
+    }
   },
   {
     "id": "CP2102N",
@@ -793,14 +3281,23 @@
     "manufacturer": "Silicon Labs",
     "jlcpcb_part": "C148782",
     "datasheet": "https://www.silabs.com/documents/public/data-sheets/cp2102n-datasheet.pdf",
-    "kicad_symbol": "Interface_USB:CP2102N-A02-GQFN28",
+    "kicad_symbol": "Interface_USB:CP2102N-Axx-xQFN28",
     "kicad_footprint": "Package_DFN_QFN:QFN-28-1EP_5x5mm_P0.5mm_EP3.35x3.35mm",
     "footprint_info": {
       "package": "QFN-28",
-      "dimensions_mm": [5.0, 5.0, 0.75],
-      "pin_count": 28,
+      "dimensions_mm": [
+        5.0,
+        5.0,
+        0.75
+      ],
+      "pin_count": 29,
       "mounting_type": "SMD",
-      "thermal_pad": true
+      "thermal_pad": true,
+      "verified_source": "KiCad:Package_DFN_QFN.pretty/QFN-28-1EP_5x5mm_P0.5mm_EP3.35x3.35mm.kicad_mod",
+      "courtyard_mm": [
+        6.2,
+        6.2
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
@@ -813,9 +3310,86 @@
       "baud_max": 3000000
     },
     "alternatives": [
-      {"id": "CH340C", "reason": "Lower cost SOIC alternative"}
+      {
+        "id": "CH340C",
+        "reason": "Lower cost SOIC alternative"
+      }
     ],
-    "notes": "Controlador de puente USB a UART de alta velocidad sin necesidad de driver externo en OS modernos."
+    "notes": "Controlador de puente USB a UART de alta velocidad sin necesidad de driver externo en OS modernos.",
+    "mpn": "CP2102N-A02-GQFN28",
+    "sourcing": {
+      "lcsc": "C148782",
+      "digikey": "",
+      "mouser": "634-CP2102NA02GQFN28",
+      "pcbway_quotes": [],
+      "price_tiers": [
+        {
+          "qty": 1,
+          "price": 4.77
+        },
+        {
+          "qty": 10,
+          "price": 3.62
+        },
+        {
+          "qty": 25,
+          "price": 3.21
+        },
+        {
+          "qty": 100,
+          "price": 3.0
+        },
+        {
+          "qty": 250,
+          "price": 2.87
+        },
+        {
+          "qty": 500,
+          "price": 2.81
+        },
+        {
+          "qty": 1000,
+          "price": 2.71
+        },
+        {
+          "qty": 2500,
+          "price": 2.64
+        }
+      ],
+      "unit_price": 4.77,
+      "currency": "EUR",
+      "stock": 0,
+      "lead_time_days": 217,
+      "rohs": "RoHS Compliant",
+      "checked_at": "2026-12-12T01:21:07+00:00"
+    },
+    "pins": {
+      "1": {
+        "name": "GND",
+        "role": "unspecified"
+      },
+      "2": {
+        "name": "TXD",
+        "role": "unspecified"
+      },
+      "3": {
+        "name": "RXD",
+        "role": "unspecified"
+      },
+      "4": {
+        "name": "VDD",
+        "role": "unspecified"
+      },
+      "5": {
+        "name": "D+",
+        "role": "unspecified"
+      },
+      "6": {
+        "name": "D-",
+        "role": "unspecified"
+      }
+    },
+    "description": "CI de interfaz USB USBXpress - USB to UART Bridge QFN28"
   },
   {
     "id": "FT232RL",
@@ -829,10 +3403,19 @@
     "kicad_footprint": "Package_SO:SSOP-28_5.3x10.2mm_P0.65mm",
     "footprint_info": {
       "package": "SSOP-28",
-      "dimensions_mm": [5.3, 10.2, 1.75],
+      "dimensions_mm": [
+        5.3,
+        10.2,
+        1.75
+      ],
       "pin_count": 28,
       "mounting_type": "SMD",
-      "thermal_pad": false
+      "thermal_pad": false,
+      "verified_source": "KiCad:Package_SO.pretty/SSOP-28_5.3x10.2mm_P0.65mm.kicad_mod",
+      "courtyard_mm": [
+        9.4,
+        10.7
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
@@ -843,9 +3426,136 @@
       "vcc_max_v": 5.25
     },
     "alternatives": [
-      {"id": "CP2102N", "reason": "Modern QFN-28 alternative"}
+      {
+        "id": "CP2102N",
+        "reason": "Modern QFN-28 alternative"
+      }
     ],
-    "notes": "Chip USB UART FTDI industrial con EEPROM interna programable."
+    "notes": "Chip USB UART FTDI industrial con EEPROM interna programable.",
+    "mpn": "FT232RL-REEL",
+    "manufacturer_pn_variants": [
+      "FT232RL"
+    ],
+    "sourcing": {
+      "lcsc": "C8690",
+      "digikey": "",
+      "mouser": "895-FT232RL",
+      "pcbway_quotes": [],
+      "price_tiers": [],
+      "unit_price": null,
+      "currency": "USD",
+      "stock": 0,
+      "lead_time_days": 0,
+      "rohs": "RoHS Compliant",
+      "checked_at": "2026-12-12T01:21:09+00:00"
+    },
+    "pins": {
+      "1": {
+        "name": "TXD",
+        "role": "output"
+      },
+      "2": {
+        "name": "DTR",
+        "role": "output"
+      },
+      "3": {
+        "name": "RTS",
+        "role": "output"
+      },
+      "4": {
+        "name": "VCCIO",
+        "role": "power_in"
+      },
+      "5": {
+        "name": "RXD",
+        "role": "input"
+      },
+      "6": {
+        "name": "RI",
+        "role": "input"
+      },
+      "7": {
+        "name": "GND",
+        "role": "power_in"
+      },
+      "9": {
+        "name": "DCR",
+        "role": "input"
+      },
+      "10": {
+        "name": "DCD",
+        "role": "input"
+      },
+      "11": {
+        "name": "CTS",
+        "role": "input"
+      },
+      "12": {
+        "name": "CBUS4",
+        "role": "bidirectional"
+      },
+      "13": {
+        "name": "CBUS2",
+        "role": "bidirectional"
+      },
+      "14": {
+        "name": "CBUS3",
+        "role": "bidirectional"
+      },
+      "15": {
+        "name": "USBD+",
+        "role": "bidirectional"
+      },
+      "16": {
+        "name": "USBD-",
+        "role": "bidirectional"
+      },
+      "17": {
+        "name": "3V3OUT",
+        "role": "power_out"
+      },
+      "18": {
+        "name": "GND",
+        "role": "power_in"
+      },
+      "19": {
+        "name": "~RESET",
+        "role": "input"
+      },
+      "20": {
+        "name": "VCC",
+        "role": "power_in"
+      },
+      "21": {
+        "name": "GND",
+        "role": "power_in"
+      },
+      "22": {
+        "name": "CBUS1",
+        "role": "bidirectional"
+      },
+      "23": {
+        "name": "CBUS0",
+        "role": "bidirectional"
+      },
+      "25": {
+        "name": "AGND",
+        "role": "power_in"
+      },
+      "26": {
+        "name": "TEST",
+        "role": "input"
+      },
+      "27": {
+        "name": "OSCI",
+        "role": "input"
+      },
+      "28": {
+        "name": "OSCO",
+        "role": "output"
+      }
+    },
+    "description": "CI de interfaz USB USB to Serial UART Enhanced IC SSOP-28"
   },
   {
     "id": "USBLC6-2SC6",
@@ -859,10 +3569,19 @@
     "kicad_footprint": "Package_TO_SOT_SMD:SOT-23-6",
     "footprint_info": {
       "package": "SOT-23-6",
-      "dimensions_mm": [1.6, 2.9, 1.1],
+      "dimensions_mm": [
+        1.6,
+        2.9,
+        1.1
+      ],
       "pin_count": 6,
       "mounting_type": "SMD",
-      "thermal_pad": false
+      "thermal_pad": false,
+      "verified_source": "KiCad:Package_TO_SOT_SMD.pretty/SOT-23-6.kicad_mod",
+      "courtyard_mm": [
+        4.1,
+        3.4
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
@@ -874,7 +3593,85 @@
       "esd_kv": 15.0
     },
     "alternatives": [],
-    "notes": "Diodo ESD de ultra baja capacitancia (0.85pF) diseñado para proteger líneas de datos USB High-Speed D+/D-."
+    "notes": "Diodo ESD de ultra baja capacitancia (0.85pF) diseñado para proteger líneas de datos USB High-Speed D+/D-.",
+    "mpn": "USBLC6-2SC6",
+    "sourcing": {
+      "lcsc": "C7519",
+      "digikey": "",
+      "mouser": "511-USBLC6-2SC6",
+      "pcbway_quotes": [],
+      "price_tiers": [
+        {
+          "qty": 1,
+          "price": 0.595
+        },
+        {
+          "qty": 10,
+          "price": 0.377
+        },
+        {
+          "qty": 100,
+          "price": 0.241
+        },
+        {
+          "qty": 500,
+          "price": 0.179
+        },
+        {
+          "qty": 1000,
+          "price": 0.145
+        },
+        {
+          "qty": 3000,
+          "price": 0.125
+        },
+        {
+          "qty": 6000,
+          "price": 0.123
+        },
+        {
+          "qty": 9000,
+          "price": 0.105
+        },
+        {
+          "qty": 24000,
+          "price": 0.099
+        }
+      ],
+      "unit_price": 0.595,
+      "currency": "EUR",
+      "stock": 1060,
+      "lead_time_days": 175,
+      "rohs": "RoHS Compliant",
+      "checked_at": "2026-12-12T01:21:11+00:00"
+    },
+    "pins": {
+      "1": {
+        "name": "I/O1",
+        "role": "passive"
+      },
+      "2": {
+        "name": "GND",
+        "role": "passive"
+      },
+      "3": {
+        "name": "I/O2",
+        "role": "passive"
+      },
+      "4": {
+        "name": "I/O2",
+        "role": "passive"
+      },
+      "5": {
+        "name": "VBUS",
+        "role": "passive"
+      },
+      "6": {
+        "name": "I/O1",
+        "role": "passive"
+      }
+    },
+    "description": "Diodos de Protección contra ESD / Diodos TVS ESD Protection Low Cap"
   },
   {
     "id": "USB_C_TYPE-C-31-M-12",
@@ -884,14 +3681,23 @@
     "manufacturer": "HRO Electronics",
     "jlcpcb_part": "C165948",
     "datasheet": "https://lcsc.com/product-detail/USB-Connectors_HRO-TYPE-C-31-M-12_C165948.html",
-    "kicad_symbol": "Connector:USB_C_Receptacle_USB20",
+    "kicad_symbol": "Connector:USB_C_Receptacle_USB2.0_16P",
     "kicad_footprint": "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
     "footprint_info": {
       "package": "SMD-16",
-      "dimensions_mm": [8.94, 7.35, 3.16],
-      "pin_count": 16,
-      "mounting_type": "SMD",
-      "thermal_pad": false
+      "dimensions_mm": [
+        8.94,
+        7.35,
+        3.16
+      ],
+      "pin_count": 17,
+      "mounting_type": "mixed",
+      "thermal_pad": false,
+      "verified_source": "KiCad:Connector_USB.pretty/USB_C_Receptacle_HRO_TYPE-C-31-M-12.kicad_mod",
+      "courtyard_mm": [
+        10.64,
+        9.42
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
@@ -903,7 +3709,100 @@
       "usb_std": "USB 2.0"
     },
     "alternatives": [],
-    "notes": "Receptáculo USB-C hembra estándar de 16 pines (USB 2.0) montado en superficie."
+    "notes": "Receptáculo USB-C hembra estándar de 16 pines (USB 2.0) montado en superficie.",
+    "mpn": "TYPE-C-31-M-12",
+    "sourcing": {
+      "lcsc": "C165948",
+      "digikey": "",
+      "mouser": "",
+      "pcbway_quotes": [
+        {
+          "quote_id": "T-2Y11W644080A",
+          "date": "2026-08-31",
+          "build_qty": 20,
+          "item_no": 11,
+          "designator": "J1",
+          "line_qty": 1,
+          "mpn_quoted": "TYPE-C-31-M-12",
+          "vendor_part": "C165948",
+          "unit_price": 0.278,
+          "currency": "USD",
+          "mount": "SMT",
+          "lead_time": "16-18 days",
+          "note": ""
+        }
+      ]
+    },
+    "pins": {
+      "A1": {
+        "name": "GND",
+        "role": "passive"
+      },
+      "A4": {
+        "name": "VBUS",
+        "role": "passive"
+      },
+      "A5": {
+        "name": "CC1",
+        "role": "bidirectional"
+      },
+      "A6": {
+        "name": "D+",
+        "role": "bidirectional"
+      },
+      "A7": {
+        "name": "D-",
+        "role": "bidirectional"
+      },
+      "A8": {
+        "name": "SBU1",
+        "role": "bidirectional"
+      },
+      "A9": {
+        "name": "VBUS",
+        "role": "passive"
+      },
+      "A12": {
+        "name": "GND",
+        "role": "passive"
+      },
+      "B1": {
+        "name": "GND",
+        "role": "passive"
+      },
+      "B4": {
+        "name": "VBUS",
+        "role": "passive"
+      },
+      "B5": {
+        "name": "CC2",
+        "role": "bidirectional"
+      },
+      "B6": {
+        "name": "D+",
+        "role": "bidirectional"
+      },
+      "B7": {
+        "name": "D-",
+        "role": "bidirectional"
+      },
+      "B8": {
+        "name": "SBU2",
+        "role": "bidirectional"
+      },
+      "B9": {
+        "name": "VBUS",
+        "role": "passive"
+      },
+      "B12": {
+        "name": "GND",
+        "role": "passive"
+      },
+      "SH": {
+        "name": "SHIELD",
+        "role": "passive"
+      }
+    }
   },
   {
     "id": "DM3AT-SF-PEJM5",
@@ -913,14 +3812,23 @@
     "manufacturer": "Hirose Electric",
     "jlcpcb_part": "C114227",
     "datasheet": "https://www.hirose.com/product/en/download_file/key_name/DM3/category/Catalog/doc_file_id/34720/",
-    "kicad_symbol": "Connector_Card:MicroSD_Card_Det_Hirose_DM3AT",
-    "kicad_footprint": "Connector_Card:MicroSD_Card_Det_Hirose_DM3AT",
+    "kicad_symbol": "Connector:Micro_SD_Card_Det_Hirose_DM3AT",
+    "kicad_footprint": "Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5",
     "footprint_info": {
       "package": "SMD-12",
-      "dimensions_mm": [13.8, 14.1, 1.68],
-      "pin_count": 12,
+      "dimensions_mm": [
+        13.8,
+        14.1,
+        1.68
+      ],
+      "pin_count": 11,
       "mounting_type": "SMD",
-      "thermal_pad": false
+      "thermal_pad": false,
+      "verified_source": "KiCad:Connector_Card.pretty/microSD_HC_Hirose_DM3AT-SF-PEJM5.kicad_mod",
+      "courtyard_mm": [
+        15.7,
+        17.7
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
@@ -932,7 +3840,117 @@
       "spi_compatible": true
     },
     "alternatives": [],
-    "notes": "Zócalo Hirose Push-Push para tarjetas MicroSD con detección de inserción mecánica."
+    "notes": "Zócalo Hirose Push-Push para tarjetas MicroSD con detección de inserción mecánica.",
+    "mpn": "DM3AT-SF-PEJM5",
+    "sourcing": {
+      "lcsc": "C114227",
+      "digikey": "",
+      "mouser": "798-DM3AT-SF-PEJM5",
+      "pcbway_quotes": [
+        {
+          "quote_id": "T-2Y11W644080A",
+          "date": "2026-08-31",
+          "build_qty": 20,
+          "item_no": 13,
+          "designator": "J_SD",
+          "line_qty": 1,
+          "mpn_quoted": "DM3AT-SF-PEJM5",
+          "vendor_part": "C114227",
+          "unit_price": 0.888,
+          "currency": "USD",
+          "mount": "SMT",
+          "lead_time": "16-18 days",
+          "note": ""
+        }
+      ],
+      "price_tiers": [
+        {
+          "qty": 1,
+          "price": 3.15
+        },
+        {
+          "qty": 10,
+          "price": 2.68
+        },
+        {
+          "qty": 25,
+          "price": 2.4
+        },
+        {
+          "qty": 100,
+          "price": 2.28
+        },
+        {
+          "qty": 250,
+          "price": 2.13
+        },
+        {
+          "qty": 500,
+          "price": 2.04
+        },
+        {
+          "qty": 1000,
+          "price": 1.88
+        },
+        {
+          "qty": 1500,
+          "price": 1.88
+        }
+      ],
+      "unit_price": 3.15,
+      "currency": "EUR",
+      "stock": 131658,
+      "lead_time_days": 89,
+      "rohs": "RoHS Compliant",
+      "checked_at": "2026-12-12T01:21:18+00:00"
+    },
+    "pins": {
+      "1": {
+        "name": "DAT2",
+        "role": "bidirectional"
+      },
+      "2": {
+        "name": "DAT3/CD",
+        "role": "bidirectional"
+      },
+      "3": {
+        "name": "CMD",
+        "role": "input"
+      },
+      "4": {
+        "name": "VDD",
+        "role": "power_in"
+      },
+      "5": {
+        "name": "CLK",
+        "role": "input"
+      },
+      "6": {
+        "name": "VSS",
+        "role": "power_in"
+      },
+      "7": {
+        "name": "DAT0",
+        "role": "bidirectional"
+      },
+      "8": {
+        "name": "DAT1",
+        "role": "bidirectional"
+      },
+      "9": {
+        "name": "DET_B",
+        "role": "passive"
+      },
+      "10": {
+        "name": "DET_A",
+        "role": "passive"
+      },
+      "SH": {
+        "name": "SHIELD",
+        "role": "passive"
+      }
+    },
+    "description": "Conectores de tarjeta de memoria R/A SMT MICROSD CON PUSH-PUSH TOP BRDMNT"
   },
   {
     "id": "OLED_0.96_I2C",
@@ -940,16 +3958,25 @@
     "family": "SSD1306",
     "subcategory": "oled_display",
     "manufacturer": "Solomon Systech",
-    "jlcpcb_part": "C2897384",
+    "jlcpcb_part": "",
     "datasheet": "https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf",
     "kicad_symbol": "Connector_Generic:Conn_01x04",
     "kicad_footprint": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
     "footprint_info": {
       "package": "PinHeader-1x04",
-      "dimensions_mm": [2.54, 10.16, 8.5],
+      "dimensions_mm": [
+        2.54,
+        10.16,
+        8.5
+      ],
       "pin_count": 4,
-      "mounting_type": "THT/Header",
-      "thermal_pad": false
+      "mounting_type": "THT",
+      "thermal_pad": false,
+      "verified_source": "KiCad:Connector_PinHeader_2.54mm.pretty/PinHeader_1x04_P2.54mm_Vertical.kicad_mod",
+      "courtyard_mm": [
+        3.54,
+        11.16
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
@@ -963,9 +3990,37 @@
       "i2c": 1
     },
     "alternatives": [
-      {"id": "ILI9341_TFT_SPI", "reason": "Color 240x320 TFT LCD SPI alternative"}
+      {
+        "id": "ILI9341_TFT_SPI",
+        "reason": "Color 240x320 TFT LCD SPI alternative"
+      }
     ],
-    "notes": "Módulo de pantalla OLED de 0.96 pulgadas con controlador SSD1306 e interfaz I2C de 4 pines."
+    "notes": "4-pin 2.54mm I2C OLED display header (SSD1306). Cleared erroneous C2897384 (2x4 Wurth socket).",
+    "mpn": "SSD1306-0.96-I2C-4P",
+    "sourcing": {
+      "lcsc": "",
+      "digikey": "",
+      "mouser": "",
+      "pcbway_quotes": []
+    },
+    "pins": {
+      "1": {
+        "name": "GND",
+        "role": "unspecified"
+      },
+      "2": {
+        "name": "VDD (3.3V)",
+        "role": "unspecified"
+      },
+      "3": {
+        "name": "SCK / SCL",
+        "role": "unspecified"
+      },
+      "4": {
+        "name": "SDA",
+        "role": "unspecified"
+      }
+    }
   },
   {
     "id": "ILI9341_TFT_SPI",
@@ -973,16 +4028,25 @@
     "family": "ILI9341",
     "subcategory": "tft_display",
     "manufacturer": "ILITEK",
-    "jlcpcb_part": "C2897385",
+    "jlcpcb_part": "",
     "datasheet": "https://www.adafruit.com/product/1770",
-    "kicad_symbol": "Connector_Generic:Conn_01x14_Odd_Even",
+    "kicad_symbol": "Connector_Generic:Conn_01x14",
     "kicad_footprint": "Connector_PinHeader_2.54mm:PinHeader_1x14_P2.54mm_Vertical",
     "footprint_info": {
       "package": "PinHeader-1x14",
-      "dimensions_mm": [2.54, 35.56, 8.5],
+      "dimensions_mm": [
+        2.54,
+        35.56,
+        8.5
+      ],
       "pin_count": 14,
-      "mounting_type": "THT/Header",
-      "thermal_pad": false
+      "mounting_type": "THT",
+      "thermal_pad": false,
+      "verified_source": "KiCad:Connector_PinHeader_2.54mm.pretty/PinHeader_1x14_P2.54mm_Vertical.kicad_mod",
+      "courtyard_mm": [
+        3.54,
+        36.58
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
@@ -996,26 +4060,99 @@
       "spi": 1
     },
     "alternatives": [
-      {"id": "OLED_0.96_I2C", "reason": "Compact monochrome OLED display option"}
+      {
+        "id": "OLED_0.96_I2C",
+        "reason": "Compact monochrome OLED display option"
+      }
     ],
-    "notes": "Pantalla TFT LCD a color de 2.8 pulgadas (240x320) con controlador ILI9341 e interfaz SPI."
+    "notes": "14-pin 2.54mm SPI TFT module header (ILI9341). Cleared unverified C2897385.",
+    "mpn": "ILI9341-TFT-14P",
+    "sourcing": {
+      "lcsc": "",
+      "digikey": "",
+      "mouser": "",
+      "pcbway_quotes": []
+    },
+    "pins": {
+      "1": {
+        "name": "Pin_1",
+        "role": "passive"
+      },
+      "2": {
+        "name": "Pin_2",
+        "role": "passive"
+      },
+      "3": {
+        "name": "Pin_3",
+        "role": "passive"
+      },
+      "4": {
+        "name": "Pin_4",
+        "role": "passive"
+      },
+      "5": {
+        "name": "Pin_5",
+        "role": "passive"
+      },
+      "6": {
+        "name": "Pin_6",
+        "role": "passive"
+      },
+      "7": {
+        "name": "Pin_7",
+        "role": "passive"
+      },
+      "8": {
+        "name": "Pin_8",
+        "role": "passive"
+      },
+      "9": {
+        "name": "Pin_9",
+        "role": "passive"
+      },
+      "10": {
+        "name": "Pin_10",
+        "role": "passive"
+      },
+      "11": {
+        "name": "Pin_11",
+        "role": "passive"
+      },
+      "12": {
+        "name": "Pin_12",
+        "role": "passive"
+      },
+      "13": {
+        "name": "Pin_13",
+        "role": "passive"
+      },
+      "14": {
+        "name": "Pin_14",
+        "role": "passive"
+      }
+    }
   },
   {
     "id": "Conn_02x09_Flipper",
     "category": "Connector",
     "family": "Header",
     "subcategory": "gpio_header",
-    "manufacturer": "Generic",
-    "jlcpcb_part": "C2897386",
+    "manufacturer": "Wurth Elektronik",
+    "jlcpcb_part": "C2897383",
     "datasheet": "https://docs.flipperzero.one/gpio-and-modules",
     "kicad_symbol": "Connector_Generic:Conn_02x09_Odd_Even",
-    "kicad_footprint": "flipper_zero_gpio",
+    "kicad_footprint": "Custom:Flipper_Zero_GPIO",
     "footprint_info": {
       "package": "Header-2x9",
-      "dimensions_mm": [5.08, 22.86, 8.5],
+      "dimensions_mm": [
+        5.08,
+        22.86,
+        8.5
+      ],
       "pin_count": 18,
       "mounting_type": "THT",
-      "thermal_pad": false
+      "thermal_pad": false,
+      "verified_source": "KiCad:Custom.pretty/Flipper_Zero_GPIO.kicad_mod"
     },
     "meta": {
       "stock_status": "In Stock",
@@ -1027,7 +4164,137 @@
       "pitch_mm": 2.54
     },
     "alternatives": [],
-    "notes": "Header macho acodado de 18 pines (2x9) para interconexión con el puerto GPIO del Flipper Zero."
+    "notes": "Flipper Zero GPIO 18-pin 2.54mm header (quote T-2Y11W644080A uses 61301811121 / C2897383).",
+    "mpn": "61301811121",
+    "sourcing": {
+      "lcsc": "C2897383",
+      "digikey": "",
+      "mouser": "710-61301811121",
+      "pcbway_quotes": [
+        {
+          "quote_id": "T-2Y11W644080A",
+          "date": "2026-08-31",
+          "build_qty": 20,
+          "item_no": 12,
+          "designator": "J2",
+          "line_qty": 1,
+          "mpn_quoted": "61301811121",
+          "vendor_part": "C2897383",
+          "unit_price": null,
+          "currency": "USD",
+          "mount": "DNP (Hand Solder)",
+          "lead_time": "16-18 days",
+          "note": "[DNP不要贴];"
+        }
+      ],
+      "price_tiers": [
+        {
+          "qty": 1,
+          "price": 0.932
+        },
+        {
+          "qty": 10,
+          "price": 0.791
+        },
+        {
+          "qty": 25,
+          "price": 0.66
+        },
+        {
+          "qty": 50,
+          "price": 0.55
+        },
+        {
+          "qty": 100,
+          "price": 0.499
+        },
+        {
+          "qty": 500,
+          "price": 0.455
+        }
+      ],
+      "unit_price": 0.932,
+      "currency": "EUR",
+      "stock": 2334,
+      "lead_time_days": 112,
+      "rohs": "RoHS Compliant",
+      "checked_at": "2026-12-12T01:21:20+00:00"
+    },
+    "pins": {
+      "1": {
+        "name": "Pin_1",
+        "role": "passive"
+      },
+      "2": {
+        "name": "Pin_2",
+        "role": "passive"
+      },
+      "3": {
+        "name": "Pin_3",
+        "role": "passive"
+      },
+      "4": {
+        "name": "Pin_4",
+        "role": "passive"
+      },
+      "5": {
+        "name": "Pin_5",
+        "role": "passive"
+      },
+      "6": {
+        "name": "Pin_6",
+        "role": "passive"
+      },
+      "7": {
+        "name": "Pin_7",
+        "role": "passive"
+      },
+      "8": {
+        "name": "Pin_8",
+        "role": "passive"
+      },
+      "9": {
+        "name": "Pin_9",
+        "role": "passive"
+      },
+      "10": {
+        "name": "Pin_10",
+        "role": "passive"
+      },
+      "11": {
+        "name": "Pin_11",
+        "role": "passive"
+      },
+      "12": {
+        "name": "Pin_12",
+        "role": "passive"
+      },
+      "13": {
+        "name": "Pin_13",
+        "role": "passive"
+      },
+      "14": {
+        "name": "Pin_14",
+        "role": "passive"
+      },
+      "15": {
+        "name": "Pin_15",
+        "role": "passive"
+      },
+      "16": {
+        "name": "Pin_16",
+        "role": "passive"
+      },
+      "17": {
+        "name": "Pin_17",
+        "role": "passive"
+      },
+      "18": {
+        "name": "Pin_18",
+        "role": "passive"
+      }
+    },
+    "description": "Alojamientos de cables y cabecera WR-PHD 2.54mm Hdr 18 P Single Str Gold"
   },
   {
     "id": "SW_SPST_EVQPE1",
@@ -1041,10 +4308,19 @@
     "kicad_footprint": "Button_Switch_SMD:SW_SPST_EVQPE1",
     "footprint_info": {
       "package": "SMD 6x6mm",
-      "dimensions_mm": [6.0, 6.0, 4.3],
+      "dimensions_mm": [
+        6.0,
+        6.0,
+        4.3
+      ],
       "pin_count": 2,
       "mounting_type": "SMD",
-      "thermal_pad": false
+      "thermal_pad": false,
+      "verified_source": "KiCad:Button_Switch_SMD.pretty/SW_SPST_EVQPE1.kicad_mod",
+      "courtyard_mm": [
+        7.9,
+        4.0
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
@@ -1054,7 +4330,104 @@
       "current_max_ma": 50
     },
     "alternatives": [],
-    "notes": "Pulsador táctil SMD estándar 6x6mm para botones de Reset / Boot."
+    "notes": "Panasonic EVQ-PE1 series 6x6mm SMD tactile switch (LCSC C318884 is generic 4-pin; quote T-2Y11W644080A uses EVQ-P1D05M / C139797).",
+    "mpn": "EVQ-PE105K",
+    "manufacturer_pn_variants": [
+      "EVQ-P1D05M",
+      "EVQ-PE1"
+    ],
+    "sourcing": {
+      "lcsc": "C318884",
+      "digikey": "",
+      "mouser": "667-EVQ-PE105K",
+      "pcbway_quotes": [
+        {
+          "quote_id": "T-2Y11W644080A",
+          "date": "2026-08-31",
+          "build_qty": 20,
+          "item_no": 21,
+          "designator": "SW1",
+          "line_qty": 1,
+          "mpn_quoted": "EVQ-P1D05M",
+          "vendor_part": "C139797",
+          "unit_price": 0.81,
+          "currency": "USD",
+          "mount": "SMT",
+          "lead_time": "16-18 days",
+          "note": ""
+        },
+        {
+          "quote_id": "T-2Y11W644080A",
+          "date": "2026-08-31",
+          "build_qty": 20,
+          "item_no": 22,
+          "designator": "SW2",
+          "line_qty": 1,
+          "mpn_quoted": "EVQ-P1D05M",
+          "vendor_part": "C139797",
+          "unit_price": 0.81,
+          "currency": "USD",
+          "mount": "SMT",
+          "lead_time": "16-18 days",
+          "note": ""
+        }
+      ],
+      "price_tiers": [
+        {
+          "qty": 1,
+          "price": 0.471
+        },
+        {
+          "qty": 10,
+          "price": 0.428
+        },
+        {
+          "qty": 25,
+          "price": 0.4
+        },
+        {
+          "qty": 100,
+          "price": 0.357
+        },
+        {
+          "qty": 250,
+          "price": 0.33
+        },
+        {
+          "qty": 500,
+          "price": 0.312
+        },
+        {
+          "qty": 1000,
+          "price": 0.295
+        },
+        {
+          "qty": 2000,
+          "price": 0.276
+        },
+        {
+          "qty": 4000,
+          "price": 0.267
+        }
+      ],
+      "unit_price": 0.471,
+      "currency": "EUR",
+      "stock": 9280,
+      "lead_time_days": 70,
+      "rohs": "RoHS Compliant",
+      "checked_at": "2026-12-12T01:21:22+00:00"
+    },
+    "pins": {
+      "1": {
+        "name": "1",
+        "role": "passive"
+      },
+      "2": {
+        "name": "2",
+        "role": "passive"
+      }
+    },
+    "description": "Interruptores táctiles 6.0x3.5mm SMD Light Touch Switch"
   },
   {
     "id": "LED_0603_BLUE",
@@ -1068,10 +4441,19 @@
     "kicad_footprint": "LED_SMD:LED_0603_1608Metric",
     "footprint_info": {
       "package": "0603 SMD",
-      "dimensions_mm": [1.6, 0.8, 0.6],
+      "dimensions_mm": [
+        1.6,
+        0.8,
+        0.6
+      ],
       "pin_count": 2,
       "mounting_type": "SMD",
-      "thermal_pad": false
+      "thermal_pad": false,
+      "verified_source": "KiCad:LED_SMD.pretty/LED_0603_1608Metric.kicad_mod",
+      "courtyard_mm": [
+        2.96,
+        1.46
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
@@ -1083,24 +4465,50 @@
       "if_ma": 20
     },
     "alternatives": [],
-    "notes": "Diodo LED Azul en encapsulado SMD 0603 para indicación de estado."
+    "notes": "Diodo LED Azul en encapsulado SMD 0603 para indicación de estado.",
+    "mpn": "19-217/BHC-ZL1M2RY/3T",
+    "sourcing": {
+      "lcsc": "C72041",
+      "digikey": "",
+      "mouser": "",
+      "pcbway_quotes": []
+    },
+    "pins": {
+      "1": {
+        "name": "K",
+        "role": "passive"
+      },
+      "2": {
+        "name": "A",
+        "role": "passive"
+      }
+    }
   },
   {
     "id": "R_0402_5.1K",
     "category": "Passive",
     "family": "Resistor",
     "subcategory": "smd_resistor",
-    "manufacturer": "Yageo",
+    "manufacturer": "UNI-ROYAL",
     "jlcpcb_part": "C25905",
     "datasheet": "https://www.yageo.com/upload/yageo_sub/product_datasheet/RC_Group.pdf",
     "kicad_symbol": "Device:R",
     "kicad_footprint": "Resistor_SMD:R_0402_1005Metric",
     "footprint_info": {
       "package": "0402 SMD",
-      "dimensions_mm": [1.0, 0.5, 0.35],
+      "dimensions_mm": [
+        1.0,
+        0.5,
+        0.35
+      ],
       "pin_count": 2,
       "mounting_type": "SMD",
-      "thermal_pad": false
+      "thermal_pad": false,
+      "verified_source": "KiCad:Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod",
+      "courtyard_mm": [
+        1.86,
+        0.94
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
@@ -1113,7 +4521,71 @@
       "tolerance_pct": 1.0
     },
     "alternatives": [],
-    "notes": "Resistencia SMD 0402 5.1kΩ 1% requerida para pull-down de líneas USB-C CC1/CC2."
+    "notes": "Resistencia SMD 0402 5.1kΩ 1% requerida para pull-down de líneas USB-C CC1/CC2.",
+    "mpn": "0402WGF5101TCE",
+    "manufacturer_pn_variants": [
+      "RC0402FR-075K1L"
+    ],
+    "sourcing": {
+      "lcsc": "C25905",
+      "digikey": "",
+      "mouser": "303-0402WGF5101TCE",
+      "pcbway_quotes": [
+        {
+          "quote_id": "T-2Y11W644080A",
+          "date": "2026-08-31",
+          "build_qty": 20,
+          "item_no": 17,
+          "designator": "R2",
+          "line_qty": 1,
+          "mpn_quoted": "0402WGF5101TCE",
+          "vendor_part": "C25905",
+          "unit_price": 0.013,
+          "currency": "USD",
+          "mount": "SMT",
+          "lead_time": "16-18 days",
+          "note": ""
+        },
+        {
+          "quote_id": "T-2Y11W644080A",
+          "date": "2026-08-31",
+          "build_qty": 20,
+          "item_no": 18,
+          "designator": "R3",
+          "line_qty": 1,
+          "mpn_quoted": "0402WGF5101TCE",
+          "vendor_part": "C25905",
+          "unit_price": 0.013,
+          "currency": "USD",
+          "mount": "SMT",
+          "lead_time": "16-18 days",
+          "note": ""
+        }
+      ],
+      "price_tiers": [
+        {
+          "qty": 10000,
+          "price": 0.004
+        }
+      ],
+      "unit_price": 0.004,
+      "currency": "EUR",
+      "stock": 0,
+      "lead_time_days": 101,
+      "rohs": "RoHS Compliant By Exemption",
+      "checked_at": "2026-12-12T01:21:28+00:00"
+    },
+    "pins": {
+      "1": {
+        "name": "",
+        "role": "passive"
+      },
+      "2": {
+        "name": "",
+        "role": "passive"
+      }
+    },
+    "description": "Resistores de película gruesa - SMD RMC 0402 1/16W 1% T/R-10000"
   },
   {
     "id": "C_0603_100NF",
@@ -1127,10 +4599,19 @@
     "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
     "footprint_info": {
       "package": "0603 SMD",
-      "dimensions_mm": [1.6, 0.8, 0.8],
+      "dimensions_mm": [
+        1.6,
+        0.8,
+        0.8
+      ],
       "pin_count": 2,
       "mounting_type": "SMD",
-      "thermal_pad": false
+      "thermal_pad": false,
+      "verified_source": "KiCad:Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod",
+      "courtyard_mm": [
+        2.96,
+        1.46
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
@@ -1143,7 +4624,122 @@
       "voltage_rating_v": 50
     },
     "alternatives": [],
-    "notes": "Condensador cerámico SMD 0603 de 100nF (0.1µF) 50V X7R para desacoplo."
+    "notes": "Condensador cerámico SMD 0603 de 100nF (0.1µF) 50V X7R para desacoplo.",
+    "mpn": "CL10B104KB8NNNC",
+    "sourcing": {
+      "lcsc": "C14663",
+      "digikey": "",
+      "mouser": "187-CL10B104KB8NNNC",
+      "pcbway_quotes": [
+        {
+          "quote_id": "T-2Y11W644080A",
+          "date": "2026-08-31",
+          "build_qty": 20,
+          "item_no": 4,
+          "designator": "C3",
+          "line_qty": 1,
+          "mpn_quoted": "CL10B104KB8NNNC",
+          "vendor_part": "C14663",
+          "unit_price": 0.05,
+          "currency": "USD",
+          "mount": "SMT",
+          "lead_time": "16-18 days",
+          "note": ""
+        },
+        {
+          "quote_id": "T-2Y11W644080A",
+          "date": "2026-08-31",
+          "build_qty": 20,
+          "item_no": 5,
+          "designator": "C4",
+          "line_qty": 1,
+          "mpn_quoted": "CL10B104KB8NNNC",
+          "vendor_part": "C14663",
+          "unit_price": 0.05,
+          "currency": "USD",
+          "mount": "SMT",
+          "lead_time": "16-18 days",
+          "note": ""
+        },
+        {
+          "quote_id": "T-2Y11W644080A",
+          "date": "2026-08-31",
+          "build_qty": 20,
+          "item_no": 8,
+          "designator": "C_RF2",
+          "line_qty": 1,
+          "mpn_quoted": "CL10B104KB8NNNC",
+          "vendor_part": "C14663",
+          "unit_price": 0.027,
+          "currency": "USD",
+          "mount": "SMT",
+          "lead_time": "16-18 days",
+          "note": ""
+        },
+        {
+          "quote_id": "T-2Y11W644080A",
+          "date": "2026-08-31",
+          "build_qty": 20,
+          "item_no": 9,
+          "designator": "C_SD",
+          "line_qty": 1,
+          "mpn_quoted": "CL10B104KB8NNNC",
+          "vendor_part": "C14663",
+          "unit_price": 0.027,
+          "currency": "USD",
+          "mount": "SMT",
+          "lead_time": "16-18 days",
+          "note": ""
+        }
+      ],
+      "price_tiers": [
+        {
+          "qty": 1,
+          "price": 0.115
+        },
+        {
+          "qty": 10,
+          "price": 0.038
+        },
+        {
+          "qty": 50,
+          "price": 0.026
+        },
+        {
+          "qty": 100,
+          "price": 0.021
+        },
+        {
+          "qty": 500,
+          "price": 0.015
+        },
+        {
+          "qty": 2000,
+          "price": 0.014
+        },
+        {
+          "qty": 4000,
+          "price": 0.011
+        }
+      ],
+      "unit_price": 0.115,
+      "currency": "EUR",
+      "stock": 0,
+      "lead_time_days": 364,
+      "rohs": "RoHS Compliant",
+      "checked_at": "2026-12-12T01:21:30+00:00"
+    },
+    "pins": {
+      "1": {
+        "name": "",
+        "role": "passive"
+      },
+      "2": {
+        "name": "",
+        "role": "passive"
+      }
+    },
+    "description": "Condensadores de cerámica multicapa (MLCC- SMD/SMT) 100nF+/-10% 50V X7R 0603"
   },
   {
     "id": "C_0805_10UF",
@@ -1157,10 +4753,19 @@
     "kicad_footprint": "Capacitor_SMD:C_0805_2012Metric",
     "footprint_info": {
       "package": "0805 SMD",
-      "dimensions_mm": [2.0, 1.25, 1.25],
+      "dimensions_mm": [
+        2.0,
+        1.25,
+        1.25
+      ],
       "pin_count": 2,
       "mounting_type": "SMD",
-      "thermal_pad": false
+      "thermal_pad": false,
+      "verified_source": "KiCad:Capacitor_SMD.pretty/C_0805_2012Metric.kicad_mod",
+      "courtyard_mm": [
+        3.4,
+        1.96
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
@@ -1173,7 +4778,103 @@
       "voltage_rating_v": 16
     },
     "alternatives": [],
-    "notes": "Condensador cerámico SMD 0805 de 10µF 16V X5R para filtro de alimentación principal."
+    "notes": "Condensador cerámico SMD 0805 de 10µF 16V X5R para filtro de alimentación principal.",
+    "mpn": "CL21A106KOQNNNE",
+    "sourcing": {
+      "lcsc": "C15850",
+      "digikey": "",
+      "mouser": "187-CL21A106KOQNNNE",
+      "pcbway_quotes": [
+        {
+          "quote_id": "T-2Y11W644080A",
+          "date": "2026-08-31",
+          "build_qty": 20,
+          "item_no": 2,
+          "designator": "C1",
+          "line_qty": 1,
+          "mpn_quoted": "CL21A106KOQNNNE",
+          "vendor_part": "C15850",
+          "unit_price": 0.209,
+          "currency": "USD",
+          "mount": "SMT",
+          "lead_time": "16-18 days",
+          "note": ""
+        },
+        {
+          "quote_id": "T-2Y11W644080A",
+          "date": "2026-08-31",
+          "build_qty": 20,
+          "item_no": 3,
+          "designator": "C2",
+          "line_qty": 1,
+          "mpn_quoted": "CL21A106KOQNNNE",
+          "vendor_part": "C15850",
+          "unit_price": 0.209,
+          "currency": "USD",
+          "mount": "SMT",
+          "lead_time": "16-18 days",
+          "note": ""
+        },
+        {
+          "quote_id": "T-2Y11W644080A",
+          "date": "2026-08-31",
+          "build_qty": 20,
+          "item_no": 7,
+          "designator": "C_RF1",
+          "line_qty": 1,
+          "mpn_quoted": "CL21A106KOQNNNE",
+          "vendor_part": "C15850",
+          "unit_price": 0.107,
+          "currency": "USD",
+          "mount": "SMT",
+          "lead_time": "16-18 days",
+          "note": ""
+        }
+      ],
+      "price_tiers": [
+        {
+          "qty": 1,
+          "price": 0.16
+        },
+        {
+          "qty": 10,
+          "price": 0.094
+        },
+        {
+          "qty": 50,
+          "price": 0.066
+        },
+        {
+          "qty": 100,
+          "price": 0.058
+        },
+        {
+          "qty": 500,
+          "price": 0.044
+        },
+        {
+          "qty": 2000,
+          "price": 0.03
+        }
+      ],
+      "unit_price": 0.16,
+      "currency": "EUR",
+      "stock": 0,
+      "lead_time_days": 364,
+      "rohs": "RoHS Compliant",
+      "checked_at": "2026-12-12T01:21:32+00:00"
+    },
+    "pins": {
+      "1": {
+        "name": "",
+        "role": "passive"
+      },
+      "2": {
+        "name": "",
+        "role": "passive"
+      }
+    },
+    "description": "Condensadores de cerámica multicapa (MLCC- SMD/SMT) 10uF+/-10% 16V X5R 2 0805"
   },
   {
     "id": "NE555P",
@@ -1183,14 +4884,23 @@
     "manufacturer": "Texas Instruments",
     "jlcpcb_part": "C46749",
     "datasheet": "https://www.ti.com/lit/ds/symlink/ne555.pdf",
-    "kicad_symbol": "Timer:NE555",
+    "kicad_symbol": "Timer:NE555P",
     "kicad_footprint": "Package_DIP:DIP-8_W7.62mm",
     "footprint_info": {
       "package": "DIP-8 / SOIC-8",
-      "dimensions_mm": [6.35, 9.4, 3.3],
+      "dimensions_mm": [
+        6.35,
+        9.4,
+        3.3
+      ],
       "pin_count": 8,
-      "mounting_type": "THT/SMD",
-      "thermal_pad": false
+      "mounting_type": "THT",
+      "thermal_pad": false,
+      "verified_source": "KiCad:Package_DIP.pretty/DIP-8_W7.62mm.kicad_mod",
+      "courtyard_mm": [
+        9.73,
+        10.66
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
@@ -1202,7 +4912,81 @@
       "vcc_max_v": 16.0
     },
     "alternatives": [],
-    "notes": "CI Temporizador de precisión multipropósito para modos astable y monoestable."
+    "notes": "CI Temporizador de precisión multipropósito para modos astable y monoestable.",
+    "mpn": "NE555P",
+    "sourcing": {
+      "lcsc": "C46749",
+      "digikey": "",
+      "mouser": "595-NE555P",
+      "pcbway_quotes": [],
+      "price_tiers": [
+        {
+          "qty": 1,
+          "price": 0.524
+        },
+        {
+          "qty": 10,
+          "price": 0.365
+        },
+        {
+          "qty": 50,
+          "price": 0.305
+        },
+        {
+          "qty": 100,
+          "price": 0.282
+        },
+        {
+          "qty": 250,
+          "price": 0.262
+        },
+        {
+          "qty": 500,
+          "price": 0.26
+        }
+      ],
+      "unit_price": 0.524,
+      "currency": "EUR",
+      "stock": 61166,
+      "lead_time_days": 182,
+      "rohs": "RoHS Compliant",
+      "checked_at": "2026-12-12T01:21:34+00:00"
+    },
+    "pins": {
+      "1": {
+        "name": "GND",
+        "role": "power_in"
+      },
+      "8": {
+        "name": "VCC",
+        "role": "power_in"
+      },
+      "2": {
+        "name": "TRIG",
+        "role": "input"
+      },
+      "3": {
+        "name": "OUT",
+        "role": "output"
+      },
+      "4": {
+        "name": "~RST",
+        "role": "input"
+      },
+      "5": {
+        "name": "CONT",
+        "role": "passive"
+      },
+      "6": {
+        "name": "THRES",
+        "role": "input"
+      },
+      "7": {
+        "name": "DISCH",
+        "role": "input"
+      }
+    },
+    "description": "Temporizadores y productos de apoyo Precision"
   },
   {
     "id": "LM358",
@@ -1216,10 +5000,19 @@
     "kicad_footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
     "footprint_info": {
       "package": "SOIC-8",
-      "dimensions_mm": [3.9, 4.9, 1.75],
+      "dimensions_mm": [
+        3.9,
+        4.9,
+        1.75
+      ],
       "pin_count": 8,
       "mounting_type": "SMD",
-      "thermal_pad": false
+      "thermal_pad": false,
+      "verified_source": "KiCad:Package_SO.pretty/SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod",
+      "courtyard_mm": [
+        7.4,
+        5.4
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
@@ -1233,7 +5026,93 @@
       "gbw_mhz": 1.1
     },
     "alternatives": [],
-    "notes": "Amplificador operacional doble de propósito general para acondicionamiento de señal analógica."
+    "notes": "Amplificador operacional doble de propósito general para acondicionamiento de señal analógica.",
+    "mpn": "LM358DR",
+    "manufacturer_pn_variants": [
+      "LM358",
+      "LM358P"
+    ],
+    "sourcing": {
+      "lcsc": "C7940",
+      "digikey": "",
+      "mouser": "595-LM358DR",
+      "pcbway_quotes": [],
+      "price_tiers": [
+        {
+          "qty": 1,
+          "price": 0.302
+        },
+        {
+          "qty": 10,
+          "price": 0.206
+        },
+        {
+          "qty": 25,
+          "price": 0.182
+        },
+        {
+          "qty": 100,
+          "price": 0.155
+        },
+        {
+          "qty": 250,
+          "price": 0.142
+        },
+        {
+          "qty": 500,
+          "price": 0.135
+        },
+        {
+          "qty": 1000,
+          "price": 0.132
+        },
+        {
+          "qty": 2500,
+          "price": 0.112
+        }
+      ],
+      "unit_price": 0.302,
+      "currency": "EUR",
+      "stock": 34468,
+      "lead_time_days": 182,
+      "rohs": "RoHS Compliant",
+      "checked_at": "2026-12-12T01:21:37+00:00"
+    },
+    "pins": {
+      "1": {
+        "name": "",
+        "role": "output"
+      },
+      "2": {
+        "name": "-",
+        "role": "input"
+      },
+      "3": {
+        "name": "+",
+        "role": "input"
+      },
+      "5": {
+        "name": "+",
+        "role": "input"
+      },
+      "6": {
+        "name": "-",
+        "role": "input"
+      },
+      "7": {
+        "name": "",
+        "role": "output"
+      },
+      "4": {
+        "name": "V-",
+        "role": "power_in"
+      },
+      "8": {
+        "name": "V+",
+        "role": "power_in"
+      }
+    },
+    "description": "Amplificadores operacionales - Op Amps Dual Op Amp"
   },
   {
     "id": "2N7002",
@@ -1247,10 +5126,19 @@
     "kicad_footprint": "Package_TO_SOT_SMD:SOT-23",
     "footprint_info": {
       "package": "SOT-23",
-      "dimensions_mm": [1.3, 2.9, 1.1],
+      "dimensions_mm": [
+        1.3,
+        2.9,
+        1.1
+      ],
       "pin_count": 3,
       "mounting_type": "SMD",
-      "thermal_pad": false
+      "thermal_pad": false,
+      "verified_source": "KiCad:Package_TO_SOT_SMD.pretty/SOT-23.kicad_mod",
+      "courtyard_mm": [
+        3.86,
+        3.4
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
@@ -1263,7 +5151,77 @@
       "id_max_ma": 300.0
     },
     "alternatives": [],
-    "notes": "MOSFET Canal N de pequeña señal de 60V 300mA para conmutación rápida."
+    "notes": "MOSFET Canal N de pequeña señal de 60V 300mA para conmutación rápida.",
+    "mpn": "2N7002",
+    "manufacturer_pn_variants": [
+      "2N7002,215",
+      "2N7002LT1G"
+    ],
+    "sourcing": {
+      "lcsc": "C8545",
+      "digikey": "",
+      "mouser": "512-2N7002",
+      "pcbway_quotes": [],
+      "price_tiers": [
+        {
+          "qty": 1,
+          "price": 0.87
+        },
+        {
+          "qty": 10,
+          "price": 0.551
+        },
+        {
+          "qty": 100,
+          "price": 0.369
+        },
+        {
+          "qty": 500,
+          "price": 0.252
+        },
+        {
+          "qty": 1000,
+          "price": 0.204
+        },
+        {
+          "qty": 3000,
+          "price": 0.171
+        },
+        {
+          "qty": 6000,
+          "price": 0.154
+        },
+        {
+          "qty": 9000,
+          "price": 0.139
+        },
+        {
+          "qty": 24000,
+          "price": 0.11
+        }
+      ],
+      "unit_price": 0.87,
+      "currency": "EUR",
+      "stock": 396727,
+      "lead_time_days": 364,
+      "rohs": "RoHS Compliant",
+      "checked_at": "2026-12-12T01:21:40+00:00"
+    },
+    "pins": {
+      "1": {
+        "name": "G",
+        "role": "input"
+      },
+      "2": {
+        "name": "S",
+        "role": "passive"
+      },
+      "3": {
+        "name": "D",
+        "role": "passive"
+      }
+    },
+    "description": "MOSFET N-CHANNEL 60V 115mA"
   },
   {
     "id": "AO3401A",
@@ -1277,10 +5235,19 @@
     "kicad_footprint": "Package_TO_SOT_SMD:SOT-23",
     "footprint_info": {
       "package": "SOT-23",
-      "dimensions_mm": [1.3, 2.9, 1.1],
+      "dimensions_mm": [
+        1.3,
+        2.9,
+        1.1
+      ],
       "pin_count": 3,
       "mounting_type": "SMD",
-      "thermal_pad": false
+      "thermal_pad": false,
+      "verified_source": "KiCad:Package_TO_SOT_SMD.pretty/SOT-23.kicad_mod",
+      "courtyard_mm": [
+        3.86,
+        3.4
+      ]
     },
     "meta": {
       "stock_status": "In Stock",
@@ -1293,6 +5260,902 @@
       "id_max_a": 4.2
     },
     "alternatives": [],
-    "notes": "MOSFET Canal P de 30V 4.2A para protección contra polaridad inversa y conmutación de alimentación."
+    "notes": "MOSFET Canal P de 30V 4.2A para protección contra polaridad inversa y conmutación de alimentación.",
+    "mpn": "AO3401A",
+    "sourcing": {
+      "lcsc": "C15127",
+      "digikey": "",
+      "mouser": "",
+      "pcbway_quotes": []
+    },
+    "pins": {
+      "1": {
+        "name": "G",
+        "role": "input"
+      },
+      "2": {
+        "name": "S",
+        "role": "passive"
+      },
+      "3": {
+        "name": "D",
+        "role": "passive"
+      }
+    }
+  },
+  {
+    "id": "R_0603_10K",
+    "mpn": "0603WAF1002T5E",
+    "category": "Passive",
+    "family": "Thick Film Resistor",
+    "subcategory": "resistor_0603",
+    "manufacturer": "UNI-ROYAL",
+    "description": "Resistor SMD 0603 10k Ohm 1%",
+    "jlcpcb_part": "C25804",
+    "datasheet": "",
+    "kicad_symbol": "Device:R",
+    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
+    "footprint_info": {
+      "package": "0603 SMD",
+      "dimensions_mm": [
+        2.96,
+        1.46,
+        1.0
+      ],
+      "pin_count": 2,
+      "mounting_type": "SMD",
+      "verified_source": "KiCad:Resistor_SMD.pretty/R_0603_1608Metric.kicad_mod",
+      "courtyard_mm": [
+        2.96,
+        1.46
+      ]
+    },
+    "sourcing": {
+      "lcsc": "C25804",
+      "digikey": "",
+      "mouser": "303-0603WAF1002T5E",
+      "pcbway_quotes": [
+        {
+          "quote_id": "T-2Y11W644080A",
+          "date": "2026-08-31",
+          "build_qty": 20,
+          "item_no": 1,
+          "designator": "Boot",
+          "line_qty": 1,
+          "mpn_quoted": "0603WAF1002T5E",
+          "vendor_part": "C25804",
+          "unit_price": 0.022,
+          "currency": "USD",
+          "mount": "SMT",
+          "lead_time": "16-18 days",
+          "note": ""
+        },
+        {
+          "quote_id": "T-2Y11W644080A",
+          "date": "2026-08-31",
+          "build_qty": 20,
+          "item_no": 20,
+          "designator": "R_SD_CS",
+          "line_qty": 1,
+          "mpn_quoted": "0603WAF1002T5E",
+          "vendor_part": "C25804",
+          "unit_price": 0.022,
+          "currency": "USD",
+          "mount": "SMT",
+          "lead_time": "16-18 days",
+          "note": ""
+        }
+      ],
+      "price_tiers": [
+        {
+          "qty": 5000,
+          "price": 0.001
+        }
+      ],
+      "unit_price": 0.001,
+      "currency": "EUR",
+      "stock": 365000,
+      "lead_time_days": 143,
+      "rohs": "RoHS Compliant By Exemption",
+      "checked_at": "2026-12-12T01:21:45+00:00"
+    },
+    "params": {
+      "resistance_ohm": 10000,
+      "tolerance_pct": 1.0,
+      "power_w": 0.1,
+      "max_voltage_v": 75
+    },
+    "notes": "Imported from PCBWay quote (Resistor SMD 0603 10k Ohm 1%).",
+    "pins": {
+      "1": {
+        "name": "",
+        "role": "passive"
+      },
+      "2": {
+        "name": "",
+        "role": "passive"
+      }
+    }
+  },
+  {
+    "id": "WURTH_61300821121",
+    "mpn": "61300821121",
+    "category": "Connector",
+    "family": "Pin Header / Socket 2.54mm",
+    "subcategory": "header_2x4_254mm",
+    "manufacturer": "Generic",
+    "description": "2.54mm Female Header Socket 2x4 (User Hand Solder)",
+    "jlcpcb_part": "C2897384",
+    "datasheet": "",
+    "kicad_symbol": "Connector_Generic:Conn_02x04_Odd_Even",
+    "kicad_footprint": "Connector_PinSocket_2.54mm:PinSocket_2x04_P2.54mm_Vertical",
+    "footprint_info": {
+      "package": "Header-2x4 2.54mm",
+      "dimensions_mm": [
+        6.08,
+        11.16,
+        1.0
+      ],
+      "pin_count": 8,
+      "mounting_type": "THT",
+      "verified_source": "KiCad:Connector_PinSocket_2.54mm.pretty/PinSocket_2x04_P2.54mm_Vertical.kicad_mod",
+      "courtyard_mm": [
+        6.08,
+        11.16
+      ]
+    },
+    "sourcing": {
+      "lcsc": "C2897384",
+      "digikey": "",
+      "mouser": "710-61300821121",
+      "pcbway_quotes": [
+        {
+          "quote_id": "T-2Y11W644080A",
+          "date": "2026-08-31",
+          "build_qty": 20,
+          "item_no": 6,
+          "designator": "CC1101",
+          "line_qty": 1,
+          "mpn_quoted": "61300821121",
+          "vendor_part": "C2897384",
+          "unit_price": null,
+          "currency": "USD",
+          "mount": "DNP (Hand Solder)",
+          "lead_time": "16-18 days",
+          "note": "[DNP不要贴];"
+        },
+        {
+          "quote_id": "T-2Y11W644080A",
+          "date": "2026-08-31",
+          "build_qty": 20,
+          "item_no": 15,
+          "designator": "NRF24",
+          "line_qty": 1,
+          "mpn_quoted": "61300821121",
+          "vendor_part": "C2897384",
+          "unit_price": null,
+          "currency": "USD",
+          "mount": "DNP (Hand Solder)",
+          "lead_time": "16-18 days",
+          "note": "[DNP不要贴];"
+        }
+      ],
+      "price_tiers": [
+        {
+          "qty": 1,
+          "price": 0.622
+        },
+        {
+          "qty": 10,
+          "price": 0.527
+        },
+        {
+          "qty": 25,
+          "price": 0.439
+        },
+        {
+          "qty": 50,
+          "price": 0.367
+        },
+        {
+          "qty": 100,
+          "price": 0.333
+        },
+        {
+          "qty": 1000,
+          "price": 0.303
+        }
+      ],
+      "unit_price": 0.622,
+      "currency": "EUR",
+      "stock": 4193,
+      "lead_time_days": 112,
+      "rohs": "RoHS Compliant",
+      "checked_at": "2026-12-12T01:21:47+00:00"
+    },
+    "params": {
+      "pitch_mm": 2.54,
+      "rows": 2,
+      "cols": 4,
+      "current_rating_a": 3.0
+    },
+    "notes": "Imported from PCBWay quote (2.54mm Female Header Socket 2x4 (User Hand Solder)).",
+    "pins": {
+      "1": {
+        "name": "Pin_1",
+        "role": "passive"
+      },
+      "2": {
+        "name": "Pin_2",
+        "role": "passive"
+      },
+      "3": {
+        "name": "Pin_3",
+        "role": "passive"
+      },
+      "4": {
+        "name": "Pin_4",
+        "role": "passive"
+      },
+      "5": {
+        "name": "Pin_5",
+        "role": "passive"
+      },
+      "6": {
+        "name": "Pin_6",
+        "role": "passive"
+      },
+      "7": {
+        "name": "Pin_7",
+        "role": "passive"
+      },
+      "8": {
+        "name": "Pin_8",
+        "role": "passive"
+      }
+    }
+  },
+  {
+    "id": "BAT54C",
+    "mpn": "BAT54C,215",
+    "category": "Discrete",
+    "family": "Schottky Diode",
+    "subcategory": "dual_schottky_common_cathode",
+    "manufacturer": "Nexperia",
+    "description": "Dual Schottky Diode 30V 200mA SOT-23",
+    "jlcpcb_part": "C8396",
+    "datasheet": "",
+    "kicad_symbol": "Diode:BAT54C",
+    "kicad_footprint": "Package_TO_SOT_SMD:SOT-23",
+    "footprint_info": {
+      "package": "SOT-23",
+      "dimensions_mm": [
+        3.86,
+        3.4,
+        1.0
+      ],
+      "pin_count": 3,
+      "mounting_type": "SMD",
+      "verified_source": "KiCad:Package_TO_SOT_SMD.pretty/SOT-23.kicad_mod",
+      "courtyard_mm": [
+        3.86,
+        3.4
+      ]
+    },
+    "sourcing": {
+      "lcsc": "C8396",
+      "digikey": "",
+      "mouser": "771-BAT54C-T/R",
+      "pcbway_quotes": [
+        {
+          "quote_id": "T-2Y11W644080A",
+          "date": "2026-08-31",
+          "build_qty": 20,
+          "item_no": 10,
+          "designator": "D1",
+          "line_qty": 1,
+          "mpn_quoted": "BAT54C,215",
+          "vendor_part": "C8396",
+          "unit_price": 0.016,
+          "currency": "USD",
+          "mount": "SMT",
+          "lead_time": "16-18 days",
+          "note": ""
+        }
+      ],
+      "price_tiers": [
+        {
+          "qty": 1,
+          "price": 0.249
+        },
+        {
+          "qty": 10,
+          "price": 0.106
+        },
+        {
+          "qty": 100,
+          "price": 0.057
+        },
+        {
+          "qty": 500,
+          "price": 0.038
+        },
+        {
+          "qty": 1000,
+          "price": 0.035
+        },
+        {
+          "qty": 3000,
+          "price": 0.028
+        }
+      ],
+      "unit_price": 0.249,
+      "currency": "EUR",
+      "stock": 0,
+      "lead_time_days": 703,
+      "rohs": "RoHS Compliant",
+      "checked_at": "2026-12-12T01:21:49+00:00"
+    },
+    "params": {
+      "vrrm_v": 30,
+      "if_avg_a": 0.2,
+      "vf_v": 0.8
+    },
+    "notes": "Imported from PCBWay quote (Dual Schottky Diode 30V 200mA SOT-23).",
+    "pins": {
+      "1": {
+        "name": "",
+        "role": "passive"
+      },
+      "2": {
+        "name": "",
+        "role": "passive"
+      },
+      "3": {
+        "name": "",
+        "role": "passive"
+      }
+    }
+  },
+  {
+    "id": "LED_0603_GREEN",
+    "mpn": "19-217/GHC-YR1S2/3T",
+    "category": "Opto",
+    "family": "LED",
+    "subcategory": "indicator_led_0603",
+    "manufacturer": "Everlight",
+    "description": "LED Green 0603 SMD",
+    "jlcpcb_part": "C72043",
+    "datasheet": "https://www.mouser.com/catalog/specsheets/19-217-GHC-YR1S2-3T-5514754.pdf",
+    "kicad_symbol": "Device:LED",
+    "kicad_footprint": "LED_SMD:LED_0603_1608Metric",
+    "footprint_info": {
+      "package": "0603 SMD",
+      "dimensions_mm": [
+        2.96,
+        1.46,
+        1.0
+      ],
+      "pin_count": 2,
+      "mounting_type": "SMD",
+      "verified_source": "KiCad:LED_SMD.pretty/LED_0603_1608Metric.kicad_mod",
+      "courtyard_mm": [
+        2.96,
+        1.46
+      ]
+    },
+    "sourcing": {
+      "lcsc": "C72043",
+      "digikey": "",
+      "mouser": "638-19217GHCYR1S23T",
+      "pcbway_quotes": [
+        {
+          "quote_id": "T-2Y11W644080A",
+          "date": "2026-08-31",
+          "build_qty": 20,
+          "item_no": 14,
+          "designator": "LED1",
+          "line_qty": 1,
+          "mpn_quoted": "19-217/GHC-YR1S2/3T",
+          "vendor_part": "C72043",
+          "unit_price": 0.081,
+          "currency": "USD",
+          "mount": "SMT",
+          "lead_time": "16-18 days",
+          "note": ""
+        }
+      ],
+      "price_tiers": [],
+      "unit_price": null,
+      "currency": "USD",
+      "stock": 0,
+      "lead_time_days": 0,
+      "rohs": "RoHS Compliant",
+      "checked_at": "2026-12-12T01:21:51+00:00"
+    },
+    "params": {
+      "color": "Green",
+      "vf_v": 3.2,
+      "if_ma": 20
+    },
+    "notes": "Imported from PCBWay quote (LED Green 0603 SMD).",
+    "pins": {
+      "1": {
+        "name": "K",
+        "role": "passive"
+      },
+      "2": {
+        "name": "A",
+        "role": "passive"
+      }
+    }
+  },
+  {
+    "id": "R_0805_10K",
+    "mpn": "0805W8F1002T5E",
+    "category": "Passive",
+    "family": "Thick Film Resistor",
+    "subcategory": "resistor_0805",
+    "manufacturer": "UNI-ROYAL",
+    "description": "Resistor SMD 0805 10k Ohm 1%",
+    "jlcpcb_part": "C17414",
+    "datasheet": "",
+    "kicad_symbol": "Device:R",
+    "kicad_footprint": "Resistor_SMD:R_0805_2012Metric",
+    "footprint_info": {
+      "package": "0805 SMD",
+      "dimensions_mm": [
+        3.36,
+        1.9,
+        1.0
+      ],
+      "pin_count": 2,
+      "mounting_type": "SMD",
+      "verified_source": "KiCad:Resistor_SMD.pretty/R_0805_2012Metric.kicad_mod",
+      "courtyard_mm": [
+        3.36,
+        1.9
+      ]
+    },
+    "sourcing": {
+      "lcsc": "C17414",
+      "digikey": "",
+      "mouser": "303-0805W8F1002T5E",
+      "pcbway_quotes": [
+        {
+          "quote_id": "T-2Y11W644080A",
+          "date": "2026-08-31",
+          "build_qty": 20,
+          "item_no": 16,
+          "designator": "R1",
+          "line_qty": 1,
+          "mpn_quoted": "0805W8F1002T5E",
+          "vendor_part": "C17414",
+          "unit_price": 0.029,
+          "currency": "USD",
+          "mount": "SMT",
+          "lead_time": "16-18 days",
+          "note": ""
+        }
+      ],
+      "price_tiers": [
+        {
+          "qty": 5000,
+          "price": 0.002
+        },
+        {
+          "qty": 10000,
+          "price": 0.001
+        }
+      ],
+      "unit_price": 0.002,
+      "currency": "EUR",
+      "stock": 0,
+      "lead_time_days": 146,
+      "rohs": "RoHS Compliant By Exemption",
+      "checked_at": "2026-12-12T01:21:53+00:00"
+    },
+    "params": {
+      "resistance_ohm": 10000,
+      "tolerance_pct": 1.0,
+      "power_w": 0.125,
+      "max_voltage_v": 150
+    },
+    "notes": "Imported from PCBWay quote (Resistor SMD 0805 10k Ohm 1%).",
+    "pins": {
+      "1": {
+        "name": "",
+        "role": "passive"
+      },
+      "2": {
+        "name": "",
+        "role": "passive"
+      }
+    }
+  },
+  {
+    "id": "R_0603_330R",
+    "mpn": "0603WAF3300T5E",
+    "category": "Passive",
+    "family": "Thick Film Resistor",
+    "subcategory": "resistor_0603",
+    "manufacturer": "UNI-ROYAL",
+    "description": "Resistor SMD 0603 330 Ohm 1% (LED Resistor)",
+    "jlcpcb_part": "C23179",
+    "datasheet": "",
+    "kicad_symbol": "Device:R",
+    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
+    "footprint_info": {
+      "package": "0603 SMD",
+      "dimensions_mm": [
+        2.96,
+        1.46,
+        1.0
+      ],
+      "pin_count": 2,
+      "mounting_type": "SMD",
+      "verified_source": "KiCad:Resistor_SMD.pretty/R_0603_1608Metric.kicad_mod",
+      "courtyard_mm": [
+        2.96,
+        1.46
+      ]
+    },
+    "sourcing": {
+      "lcsc": "C23179",
+      "digikey": "",
+      "mouser": "303-0603WAF3300T5E",
+      "pcbway_quotes": [
+        {
+          "quote_id": "T-2Y11W644080A",
+          "date": "2026-08-31",
+          "build_qty": 20,
+          "item_no": 19,
+          "designator": "R4",
+          "line_qty": 1,
+          "mpn_quoted": "0603WAF3300T5E",
+          "vendor_part": "C23179",
+          "unit_price": 0.021,
+          "currency": "USD",
+          "mount": "SMT",
+          "lead_time": "16-18 days",
+          "note": ""
+        },
+        {
+          "quote_id": "T-2Y11W644080A",
+          "date": "2026-08-31",
+          "build_qty": 20,
+          "item_no": 25,
+          "designator": "_MISO",
+          "line_qty": 1,
+          "mpn_quoted": "0603WAF3300T5E",
+          "vendor_part": "C23179",
+          "unit_price": 0.007,
+          "currency": "USD",
+          "mount": "SMT",
+          "lead_time": "16-18 days",
+          "note": ""
+        },
+        {
+          "quote_id": "T-2Y11W644080A",
+          "date": "2026-08-31",
+          "build_qty": 20,
+          "item_no": 26,
+          "designator": "_MOSI",
+          "line_qty": 1,
+          "mpn_quoted": "0603WAF3300T5E",
+          "vendor_part": "C23179",
+          "unit_price": 0.007,
+          "currency": "USD",
+          "mount": "SMT",
+          "lead_time": "16-18 days",
+          "note": ""
+        },
+        {
+          "quote_id": "T-2Y11W644080A",
+          "date": "2026-08-31",
+          "build_qty": 20,
+          "item_no": 27,
+          "designator": "_SCK",
+          "line_qty": 1,
+          "mpn_quoted": "0603WAF3300T5E",
+          "vendor_part": "C23179",
+          "unit_price": 0.007,
+          "currency": "USD",
+          "mount": "SMT",
+          "lead_time": "16-18 days",
+          "note": ""
+        }
+      ],
+      "price_tiers": [
+        {
+          "qty": 5000,
+          "price": 0.001
+        }
+      ],
+      "unit_price": 0.001,
+      "currency": "EUR",
+      "stock": 10000,
+      "lead_time_days": 118,
+      "rohs": "RoHS Compliant By Exemption",
+      "checked_at": "2026-12-12T01:21:55+00:00"
+    },
+    "params": {
+      "resistance_ohm": 330,
+      "tolerance_pct": 1.0,
+      "power_w": 0.1,
+      "max_voltage_v": 75
+    },
+    "notes": "Imported from PCBWay quote (Resistor SMD 0603 330 Ohm 1% (LED Resistor)).",
+    "pins": {
+      "1": {
+        "name": "",
+        "role": "passive"
+      },
+      "2": {
+        "name": "",
+        "role": "passive"
+      }
+    }
+  },
+  {
+    "id": "ESP32-S3-WROOM-1U-N8R8",
+    "mpn": "ESP32-S3-WROOM-1U-N8R8",
+    "category": "MCU",
+    "family": "ESP32-S3",
+    "subcategory": "wifi_bt_mcu",
+    "manufacturer": "Espressif Systems",
+    "description": "Wi-Fi + BLE 5.0 Wireless MCU Module with IPEX",
+    "jlcpcb_part": "C2913200",
+    "datasheet": "https://www.mouser.com/datasheet/3/1574/1/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf",
+    "kicad_symbol": "RF_Module:ESP32-S3-WROOM-1U",
+    "kicad_footprint": "RF_Module:ESP32-S3-WROOM-1U",
+    "footprint_info": {
+      "package": "SMD-41 (IPEX)",
+      "dimensions_mm": [
+        19.5,
+        20.15,
+        1.0
+      ],
+      "pin_count": 41,
+      "mounting_type": "mixed",
+      "verified_source": "KiCad:RF_Module.pretty/ESP32-S3-WROOM-1U.kicad_mod",
+      "courtyard_mm": [
+        19.5,
+        20.15
+      ]
+    },
+    "sourcing": {
+      "lcsc": "C2913200",
+      "digikey": "",
+      "mouser": "356-ESP32S3WRM1UN8R8",
+      "pcbway_quotes": [
+        {
+          "quote_id": "T-2Y11W644080A",
+          "date": "2026-08-31",
+          "build_qty": 20,
+          "item_no": 24,
+          "designator": "U2",
+          "line_qty": 1,
+          "mpn_quoted": "ESP32-S3-WROOM-1U-N8R8",
+          "vendor_part": "C2913200",
+          "unit_price": 4.527,
+          "currency": "USD",
+          "mount": "SMT",
+          "lead_time": "16-18 days",
+          "note": ""
+        }
+      ],
+      "price_tiers": [
+        {
+          "qty": 1,
+          "price": 5.61
+        },
+        {
+          "qty": 10,
+          "price": 4.87
+        },
+        {
+          "qty": 25,
+          "price": 4.6
+        },
+        {
+          "qty": 100,
+          "price": 4.24
+        },
+        {
+          "qty": 250,
+          "price": 4.03
+        },
+        {
+          "qty": 650,
+          "price": 3.21
+        }
+      ],
+      "unit_price": 5.61,
+      "currency": "EUR",
+      "stock": 3434,
+      "lead_time_days": 487,
+      "rohs": "RoHS Compliant",
+      "checked_at": "2026-12-12T01:21:57+00:00"
+    },
+    "params": {
+      "vcc_min_v": 3.0,
+      "vcc_max_v": 3.6,
+      "typical_vcc_v": 3.3,
+      "flash_kb": 8192,
+      "psram_kb": 8192,
+      "sram_kb": 512,
+      "max_freq_mhz": 240,
+      "wifi": true,
+      "bluetooth": true,
+      "antenna": "IPEX/U.FL"
+    },
+    "notes": "Imported from PCBWay quote (Wi-Fi + BLE 5.0 Wireless MCU Module with IPEX).",
+    "pins": {
+      "1": {
+        "name": "GND",
+        "role": "unspecified"
+      },
+      "2": {
+        "name": "3V3",
+        "role": "unspecified"
+      },
+      "3": {
+        "name": "EN",
+        "role": "unspecified"
+      },
+      "4": {
+        "name": "IO4",
+        "role": "unspecified"
+      },
+      "5": {
+        "name": "IO5",
+        "role": "unspecified"
+      },
+      "6": {
+        "name": "IO6",
+        "role": "unspecified"
+      },
+      "7": {
+        "name": "IO7",
+        "role": "unspecified"
+      },
+      "8": {
+        "name": "IO15",
+        "role": "unspecified"
+      },
+      "9": {
+        "name": "IO16",
+        "role": "unspecified"
+      },
+      "10": {
+        "name": "IO17",
+        "role": "unspecified"
+      },
+      "11": {
+        "name": "IO18",
+        "role": "unspecified"
+      },
+      "12": {
+        "name": "IO8",
+        "role": "unspecified"
+      },
+      "13": {
+        "name": "USB_D-",
+        "role": "unspecified"
+      },
+      "14": {
+        "name": "USB_D+",
+        "role": "unspecified"
+      },
+      "15": {
+        "name": "IO3",
+        "role": "unspecified"
+      },
+      "16": {
+        "name": "IO46",
+        "role": "unspecified"
+      },
+      "17": {
+        "name": "IO9",
+        "role": "unspecified"
+      },
+      "18": {
+        "name": "IO10",
+        "role": "unspecified"
+      },
+      "19": {
+        "name": "IO11",
+        "role": "unspecified"
+      },
+      "20": {
+        "name": "IO12",
+        "role": "unspecified"
+      },
+      "21": {
+        "name": "IO13",
+        "role": "unspecified"
+      },
+      "22": {
+        "name": "IO14",
+        "role": "unspecified"
+      },
+      "23": {
+        "name": "IO21",
+        "role": "unspecified"
+      },
+      "24": {
+        "name": "IO47",
+        "role": "unspecified"
+      },
+      "25": {
+        "name": "IO48",
+        "role": "unspecified"
+      },
+      "26": {
+        "name": "IO45",
+        "role": "unspecified"
+      },
+      "27": {
+        "name": "IO0",
+        "role": "unspecified"
+      },
+      "28": {
+        "name": "IO35",
+        "role": "unspecified"
+      },
+      "29": {
+        "name": "IO36",
+        "role": "unspecified"
+      },
+      "30": {
+        "name": "IO37",
+        "role": "unspecified"
+      },
+      "31": {
+        "name": "IO38",
+        "role": "unspecified"
+      },
+      "32": {
+        "name": "IO39",
+        "role": "unspecified"
+      },
+      "33": {
+        "name": "IO40",
+        "role": "unspecified"
+      },
+      "34": {
+        "name": "IO41",
+        "role": "unspecified"
+      },
+      "35": {
+        "name": "IO42",
+        "role": "unspecified"
+      },
+      "36": {
+        "name": "RXD0",
+        "role": "unspecified"
+      },
+      "37": {
+        "name": "TXD0",
+        "role": "unspecified"
+      },
+      "38": {
+        "name": "IO2",
+        "role": "unspecified"
+      },
+      "39": {
+        "name": "IO1",
+        "role": "unspecified"
+      },
+      "40": {
+        "name": "GND",
+        "role": "unspecified"
+      },
+      "41": {
+        "name": "GND",
+        "role": "unspecified"
+      }
+    }
   }
 ]

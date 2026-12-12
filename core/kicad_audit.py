@@ -46,7 +46,7 @@ class Pad:
     number: str
     pad_type: str            # thru_hole, smd, np_thru_hole
     shape: str                # rect, circle, roundrect, ...
-    net_id: Optional[int]
+    net_id: Optional[Any]    # int or str
     net_name: Optional[str]
     layers: List[str]
     at: Tuple[float, float]
@@ -82,7 +82,7 @@ def _get_num_pair(at_node: List[Node]) -> Tuple[float, float]:
     return (x, y)
 
 
-def extract_top_level_nets(root: Node) -> Dict[int, str]:
+def extract_top_level_nets(root: Node) -> Dict[Any, str]:
     """Extract ONLY top-level (net <id> "<name>") declarations."""
     nets = {}
     root_list = root if isinstance(root, list) else [root]
@@ -96,7 +96,7 @@ def extract_top_level_nets(root: Node) -> Dict[int, str]:
     return nets
 
 
-def extract_nets(root: Node) -> Dict[int, str]:
+def extract_nets(root: Node) -> Dict[Any, str]:
     nets = extract_top_level_nets(root)
     # Collect net names from footprint pads as fallback
     for fp in extract_footprints(root):
@@ -145,33 +145,34 @@ def extract_footprints(root: Node) -> List[Footprint]:
                     net_name = str(net_node[2]) if len(net_node) > 2 else None
                 except (ValueError, TypeError):
                     net_name = str(net_node[1])
+                    net_id = net_name
             pads.append(Pad(number, pad_type, shape, net_id, net_name, layers, pad_at))
 
         fps.append(Footprint(lib_id, ref, value, at, layer, rotation, pads))
     return fps
 
 
-def extract_via_nets(root: Node) -> List[int]:
+def extract_via_nets(root: Node) -> List[Any]:
     out = []
     for v in find_all(root, "via"):
         net_node = first_direct(v, "net")
-        if net_node:
+        if net_node and len(net_node) > 1:
             try:
                 out.append(int(net_node[1]))
             except (ValueError, TypeError):
-                pass
+                out.append(str(net_node[1]))
     return out
 
 
-def extract_segment_nets(root: Node) -> List[int]:
+def extract_segment_nets(root: Node) -> List[Any]:
     out = []
     for s in find_all(root, "segment"):
         net_node = first_direct(s, "net")
-        if net_node:
+        if net_node and len(net_node) > 1:
             try:
                 out.append(int(net_node[1]))
             except (ValueError, TypeError):
-                pass
+                out.append(str(net_node[1]))
     return out
 
 
@@ -255,7 +256,7 @@ def rule_R003_single_pin_nets(ctx: BoardContext) -> List[Finding]:
     have been merged with another (see R010)."""
     findings = []
     for net_id, endpoints in ctx.net_pad_endpoints.items():
-        if len(endpoints) == 1 and net_id != 0:
+        if len(endpoints) == 1 and net_id not in (0, ""):
             net_name = ctx.nets.get(net_id, f"<net {net_id}>")
             ref, pad = endpoints[0]
             findings.append(Finding(
@@ -275,7 +276,7 @@ def rule_R004_routed_but_no_pads(ctx: BoardContext) -> List[Finding]:
     findings = []
     routed_nets = set(ctx.via_nets) | set(ctx.segment_nets)
     for net_id in routed_nets:
-        if net_id == 0:
+        if net_id in (0, ""):
             continue
         if net_id not in ctx.net_pad_endpoints or len(ctx.net_pad_endpoints[net_id]) == 0:
             net_name = ctx.nets.get(net_id, f"<net {net_id}>")
@@ -374,13 +375,15 @@ def rule_R009_net_id_not_declared(ctx: BoardContext) -> List[Finding]:
     """R009: A pad/via/segment references a net id that never appears in the
     top-level (net ...) table. Indicates a corrupted or hand-merged file."""
     findings = []
+    if not ctx.declared_nets:
+        return []
     declared = set(ctx.declared_nets.keys())
     used = set(ctx.via_nets) | set(ctx.segment_nets)
     for fp in ctx.footprints:
         for pad in fp.pads:
             if pad.net_id is not None:
                 used.add(pad.net_id)
-    for net_id in sorted(used - declared):
+    for net_id in sorted(used - declared, key=str):
         findings.append(Finding(
             rule="R009", severity="error",
             message=f"Net id {net_id} is used but never declared in the (net ...) table.",
@@ -568,7 +571,7 @@ def rule_R013_net_connectivity(ctx: BoardContext) -> List[Finding]:
     has_zones = bool(find_all(ctx.root, "zone"))
 
     for net_id, endpoints in ctx.net_pad_endpoints.items():
-        if net_id == 0 or len(endpoints) < 2:
+        if net_id in (0, "") or len(endpoints) < 2:
             continue  # R003 already flags single-pin nets separately
 
         net_name = ctx.nets.get(net_id, f"<net {net_id}>")

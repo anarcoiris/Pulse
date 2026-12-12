@@ -508,6 +508,7 @@ def generate_pcb(req: GeneratePCBRequest):
                 "footprint": comp.get("footprint", comp.get("footprint_id", "")),
                 "jlcpcb": jlc_info,
                 "pcbway": pcbway_info,
+                "mouser": comp_info.get("mouser", {}),
                 "recommendation": comp_info.get("recommendation", "")
             })
 
@@ -686,12 +687,16 @@ def get_component_alternatives(component_id: str):
             "datasheet": alt.get("datasheet"),
             "kicad_footprint": alt.get("kicad_footprint"),
             "summary": alt.get("summary"),
-            "stock_jlcpcb": jlc_info.get("stock", 0),
+            "stock_jlcpcb": jlc_info.get("stock") or 0,
             "price_jlcpcb": jlc_info.get("unit_price_usd", 0.0),
             "library_type_jlc": jlc_info.get("library_type", "Extended"),
-            "stock_pcbway": pcbway_info.get("stock", 0),
+            "stock_pcbway": pcbway_info.get("stock") or 0,
             "price_pcbway": pcbway_info.get("unit_price_usd", 0.0),
-            "in_stock": (jlc_info.get("stock", 0) > 0) or (pcbway_info.get("stock", 0) > 0)
+            "mouser": provider_data.get("mouser", {}),
+            "data_source_jlcpcb": jlc_info.get("data_source", "unverified"),
+            "data_source_pcbway": pcbway_info.get("data_source", "unverified"),
+            "in_stock": ((jlc_info.get("stock") or 0) > 0) or ((pcbway_info.get("stock") or 0) > 0)
+                        or ((provider_data.get("mouser", {}).get("stock") or 0) > 0)
         })
 
     # Sort by in_stock descending, then by price

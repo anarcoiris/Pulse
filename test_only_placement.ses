@@ -1,0 +1,79 @@
+(session test_only_placement.ses
+  (base_design board2.dsn)
+(placement
+    (resolution um 10)
+    (component "C_0603_1608Metric"
+      (place C4 1602750 -861750 front 90)
+    )
+    (component "R_0603_1608Metric"
+      (place "R_SD_CS" 1363500 -1016250 front 0)
+      (place R4 1665000 -970000 front 0)
+      (place Boot 1645000 -1085000 front 0)
+    )
+    (component "C_0805_2012Metric"
+      (place C2 1565000 -875000 front 0)
+    )
+    (component "C_0805_2012Metric::1"
+      (place "C_RF1" 1694250 -999500 front 90)
+      (place C1 1405000 -875000 front 90)
+    )
+    (component "C_0603_1608Metric::1"
+      (place C3 1364000 -989000 front 0)
+      (place "C_SD" 1363750 -1045750 front 0)
+      (place "C_RF2" 1725000 -1025000 front 0)
+    )
+    (component "ESP32-S3-WROOM-1U"
+      (place U2 1505750 -1044850 front 0)
+    )
+    (component "SW_SPST_EVQPE1"
+      (place SW1 1668000 -866750 front 0)
+      (place SW2 1660500 -1046750 front 0)
+    )
+    (component "PinHeader_2x04_P2.54mm_Vertical"
+      (place NRF24 1725000 -1090000 front 0)
+      (place CC1101 1725000 -910000 front 0)
+    )
+    (component "Custom:Flipper_Zero_GPIO"
+      (place J2 1485000 -1210000 front 270)
+    )
+    (component 
+      (place "1117-thermal" 1485000 -874625 front 0)
+    )
+    (component "SOT-23"
+      (place D1 1363125 -896000 front 0)
+    )
+    (component "USB_C_Receptacle_HRO_TYPE-C-31-M-12"
+      (place J1 1281800 -900950 front 180)
+    )
+    (component "R_0603_1608Metric::1"
+      (place "_MISO" 1622000 -1177250 front 90)
+      (place "_SCK" 1672000 -1177250 front 90)
+      (place "_MOSI" 1647000 -1177250 front 90)
+    )
+    (component "LED_0603_1608Metric"
+      (place LED1 1665000 -1000000 front 0)
+    )
+    (component "R_0805_2012Metric"
+      (place R1 1364875 -1076750 front 0)
+    )
+    (component "SOT-223-3_TabPin2"
+      (place U1 1485000 -875000 front 0)
+    )
+    (component "microSD_HC_Hirose_DM3AT-SF-PEJM5"
+      (place "J_SD" 1253500 -1113750 front 270)
+    )
+    (component "R_0402_1005Metric"
+      (place R2 1193250 -909600 front 90)
+      (place R3 1193000 -940350 front 90)
+    )
+  )
+  (was_is
+  )
+  
+  (routes
+    (resolution um 10)
+    (parser (host_cad "KiCad's Pcbnew") (host_version "10.0.3"))
+    (library_out)
+    (network_out)
+  )
+)

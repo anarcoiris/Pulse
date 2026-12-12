@@ -696,12 +696,16 @@ class FootprintPresets:
         return fp
 
     @staticmethod
-    def flipper_zero_gpio(ref: str, value: str = "Flipper Zero") -> Footprint:
-        """Header de Flipper Zero (18 pines) con separación de 4 pines (10.16mm) entre el 8 y el 9."""
-        fp = Footprint(ref=ref, lib_id="Custom:Flipper_Zero_GPIO", value=value)
+    def flipper_zero_gpio(ref: str, value: str = "Flipper Zero", gap_pins: int = 6) -> Footprint:
+        """Header de Flipper Zero (18 pines: 8 + 10) con separación canónica de 6 pines vacíos
+        (17.78mm centro a centro entre el pin 8 y el 9; span total 58.42mm).
+        Permite `gap_pins=4` (12.70mm entre pin 8 y 9; span 53.34mm) para adaptadores del lote V4.2."""
+        lib_name = "Custom:Flipper_Zero_GPIO" if int(gap_pins) == 6 else f"Custom:Flipper_Zero_GPIO_Gap{int(gap_pins)}"
+        fp = Footprint(ref=ref, lib_id=lib_name, value=value)
         fp.pads = []
         pitch = 2.54
-        offset_y = (21 * pitch) / 2.0  # 26.67mm total span centered
+        total_intervals = 17 + int(gap_pins)
+        offset_y = (total_intervals * pitch) / 2.0
         # Pines 1 a 8
         for i in range(8):
             fp.pads.append(Pad(
@@ -710,11 +714,11 @@ class FootprintPresets:
                 x=0, y=i * pitch - offset_y,
                 w=1.7, h=1.7, drill=1.0,
             ))
-        # Pines 9 a 18 (desplazados 4 posiciones extra)
+        # Pines 9 a 18 (desplazados `gap_pins` posiciones extra)
         for i in range(8, 18):
             fp.pads.append(Pad(
                 str(i + 1), "thru_hole", "circle",
-                x=0, y=(i + 4) * pitch - offset_y,
+                x=0, y=(i + int(gap_pins)) * pitch - offset_y,
                 w=1.7, h=1.7, drill=1.0,
             ))
         return fp
@@ -894,9 +898,9 @@ class PCBLayout:
         return self.add_footprint(fp, x, y, rotation)
 
     def add_flipper_zero_gpio(self, ref: str, value: str = "Flipper Zero", x: float = 0, y: float = 0,
-                              rotation: float = 0) -> Footprint:
-        """Añade el header GPIO de Flipper Zero."""
-        fp = FootprintPresets.flipper_zero_gpio(ref, value)
+                              rotation: float = 0, gap_pins: int = 6) -> Footprint:
+        """Añade el header GPIO de Flipper Zero (`gap_pins=6` real 17.78mm; `gap_pins=4` legacy V4 12.70mm)."""
+        fp = FootprintPresets.flipper_zero_gpio(ref, value, gap_pins=gap_pins)
         return self.add_footprint(fp, x, y, rotation)
 
     def add_ic(self, ref: str, value: str, x: float = 0.0, y: float = 0.0,
@@ -1916,7 +1920,7 @@ class PCBLayout:
         # Setup (design rules)
         lines.append('  (setup')
         lines.append('    (pad_to_mask_clearance 0.05)')
-        lines.append('    (solder_mask_min_width 0.1)')
+        lines.append('    (solder_mask_min_width 0.08)')
         lines.append('    (pcbplotparams')
         lines.append('      (layerselection 0x00010fc_ffffffff)')
         lines.append('      (outputdirectory "gerbers/")')
@@ -1942,10 +1946,40 @@ class PCBLayout:
                 self.add_copper_pour(net="PWR_GND_FLIPPER", layer="F.Cu", margin=0.5, priority=0)
                 self.add_copper_pour(net="PWR_GND_FLIPPER", layer="B.Cu", margin=0.5, priority=0)
 
-        # Netclasses — use configured default_trace_width instead of hardcoded 0.25
+        # Netclasses
+        assigned_nets = set()
+        for cls_name, cls_data in self.net_classes.items():
+            if cls_name.lower() in ("default", "default netclass"):
+                continue
+            nets = cls_data.get("nets", [])
+            if not nets:
+                continue
+            width = float(cls_data.get("width", self.default_trace_width))
+            cl = float(cls_data.get("clearance", self.clearance))
+            via_dia = float(cls_data.get("via_dia", 0.8 if "power" in cls_name.lower() or "pwr" in cls_name.lower() else 0.6))
+            via_drill = float(cls_data.get("via_drill", 0.4 if "power" in cls_name.lower() or "pwr" in cls_name.lower() else 0.3))
+
+            lines.append(f'  (net_class "{cls_name}" "{cls_name} Netclass"')
+            lines.append(f'    (clearance {cl:.4f})')
+            lines.append(f'    (trace_width {width:.4f})')
+            lines.append(f'    (via_dia {via_dia:.4f})')
+            lines.append(f'    (via_drill {via_drill:.4f})')
+            lines.append('    (uvia_dia 0.3)')
+            lines.append('    (uvia_drill 0.1)')
+            for n in nets:
+                if n in self._nets:
+                    lines.append(f'    (add_net "{n}")')
+                    assigned_nets.add(n)
+            lines.append('  )')
+            lines.append('')
+
+        # Default netclass
+        def_width = self.default_trace_width
+        if "default" in self.net_classes:
+            def_width = float(self.net_classes["default"].get("width", self.default_trace_width))
         lines.append('  (net_class "Default" "Default netclass"')
-        lines.append('    (clearance 0.12)')
-        lines.append(f'    (trace_width {self.default_trace_width:.4f})')
+        lines.append(f'    (clearance {self.clearance:.4f})')
+        lines.append(f'    (trace_width {def_width:.4f})')
         lines.append('    (via_dia 0.6)')
         lines.append('    (via_drill 0.3)')
         lines.append('    (uvia_dia 0.3)')
