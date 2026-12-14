@@ -3,8 +3,8 @@
 > **Role:** living  
 > **Status:** active  
 > **Source of truth for:** verifiable metrics (tests, RAG, MCP, pipeline)  
-> **Last verified:** 2026-08-30  
-> **See also:** [`CURRENT_SPRINT.md`](./CURRENT_SPRINT.md) · [`../roadmap.md`](../roadmap.md)
+> **Last verified:** 2026-12-13  
+> **See also:** [`CURRENT_SPRINT.md`](./CURRENT_SPRINT.md) · [`../roadmap.md`](../roadmap.md) · [`../architecture/ON_PREMISE_LLM_ARCHITECTURE_AUDIT.md`](../architecture/ON_PREMISE_LLM_ARCHITECTURE_AUDIT.md)
 
 Refresh ritual after each sprint:
 
@@ -55,26 +55,27 @@ Topological audit gate (`core/kicad_audit.py` rules R001-R014) & 100% SCH $\left
 
 ## 🧠 RAG Knowledge Base
 
-| Metric | Value (2026-08-30) |
+| Metric | Value (2026-12-13) |
 |--------|---------------------|
-| Total chunks | **5,708+** |
+| Total chunks | **5,613** |
 | `pinout` | 5,328 |
-| `circuit_example` | 326 |
+| `circuit_example` | 215 |
 | `design_rule` | 13 |
-| `component` | 20 |
-| `support_circuit` | 9 |
-| `design_experience` | 12 |
-| Hybrid embed index loaded | **true** (`vectors.npy` manifest matches chunk count) |
-| Backend | `hybrid` (dense + TF-IDF per `Pulse_cfg.json`) |
+| `component` | 46 (enriched with Mouser/PCBWay quotes on 2026-12-12) |
+| `support_circuit` | 1 |
+| `design_experience` | 10 |
+| Hybrid embed index loaded | **false** (`vectors.npy` SHA-256 stale after `components.json` 39→46 update; falls back to TF-IDF) |
+| Backend | `hybrid` configured in `Pulse_cfg.json` (TF-IDF active until index rebuild on `:11436`) |
 
 ---
 
 ## 🤖 LLM Backends & Providers
 
-| Backend | Role | Status |
-|---------|------|--------|
-| `primary` | Circuit synthesis (qwythos-9b-96k, 128k ctx) | ✅ Active (Modular provider architecture) |
-| `atomic` | Fast JSON tasks; semantic review | ✅ **Verified live** |
+| Backend | Role | Status (2026-12-13) |
+|---------|------|---------------------|
+| `ollama-coder` (`:11436`) | Local GPU runtime (`GTX 1080 8GB`, `qwen3.8-{16k..128k}`, `qwythos-9b-*`, `nomic-embed-text`) | ✅ **Live (`~26.5 t/s` at `num_ctx=16384`, `5.5 GB` VRAM)** |
+| `primary` (`Pulse_cfg.json`) | Configured to `:11434` (`Qwen3.8-9B-Distill`) | ⚠️ Port mismatch (`:11434` inactive; needs alignment to `:11436`) |
+| `atomic` (`Pulse_cfg.json`) | Configured to `:11434` (`qwen3:4b-thinking-2507-q4_K_M`) | ⚠️ Port & model mismatch (see `ON_PREMISE_LLM_ARCHITECTURE_AUDIT.md`) |
 
 ---
 
@@ -82,15 +83,17 @@ Topological audit gate (`core/kicad_audit.py` rules R001-R014) & 100% SCH $\left
 
 | Metric | Value |
 |--------|-------|
-| Tools exposed | **36** (in `mcp_server/server.py`) |
+| Tools exposed | **36** (`create_circuit_json` + 35 `@mcp.tool()` in `mcp_server/server.py`) |
 | Domains | Simulation, RF, DRC, KiCad Bridge, Component DB, RAG, Layout, Supply Chain |
 
 ---
 
 ## 📱 Hardware Platforms & Reference Boards
 
-| Board | Target | Comps | DRC Clearance | Routing Status |
-|-------|--------|-------|---------------|----------------|
+| Board | Target | Comps | DRC / ERC Status | Routing Status |
+|-------|--------|-------|------------------|----------------|
+| **Flipper Killer MK II V8.2 Edge** | ESP32-S3-WROOM-1U-N8R8 + CC1101 + nRF24 + MicroSD + Standalone RF | 31 | **0 DRC / 0 ERC / 0 Parity / 0 Ignored** (`KiCad 10.0.3`) | FreeRouting (369 segs, 70 vias) + GND stitching |
+| **Flipper Killer GPIO Adapter v1.0** | Passive 18-pin `12.70 mm → 17.78 mm` pitch adapter | 2 | **0 DRC / 0 ERC** (`KiCad 10.0.3`) | Direct 1:1 45° F.Cu/B.Cu (0 signal vias) |
 | **Flipper Killer MK II v5** | ESP32-S3 + Sub-GHz + NFC | 31 | Topological Pass | Native FreeRouting DSN / SES |
 | **ESP32 LD2450 Radar + TFT** | ESP32-S3 + 24GHz Radar | 24 | Topological Pass | Automated Net Placement |
 | **ESP32 TFT Console** | ESP32-S3 + ST7789 Display | 24 | Topological Pass | Automated Net Placement |

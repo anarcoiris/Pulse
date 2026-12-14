@@ -64,3 +64,8 @@ lo motiva y cuál es el criterio de "hecho".
   - Migrar a objetos `Net` tipados de primera clase en `CircuitGraph`.
   - Unificar `FootprintRegistry` centralizado.
   - Implementar serialización transaccional de historial (undo/redo) para los visores 2D/3D.
+
+---
+
+### Fase C: Consolidación Autónoma Generalista On-Premise (`WS-1` .. `WS-6` — Dic 2026)
+> Integrada con el Roadmap maestro de plataforma en [`../../docs/roadmap.md`](../../docs/roadmap.md), arquitectura formal de puertas `G0..G6` y rúbrica $J(\mathbf{S})$ en [`../../docs/architecture/AUTONOMOUS_AGENTIC_EDA_ARCHITECTURE.md`](../../docs/architecture/AUTONOMOUS_AGENTIC_EDA_ARCHITECTURE.md) y plan de desarrollo archivo por archivo en [`../../docs/PLAN_AUTONOMOUS_GENERALIST_EDA_AND_WEB_INTEGRATION.md`](../../docs/PLAN_AUTONOMOUS_GENERALIST_EDA_AND_WEB_INTEGRATION.md).

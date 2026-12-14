@@ -3,8 +3,8 @@
 > **Role:** living  
 > **Status:** active  
 > **Source of truth for:** product phases, architectural milestones, and long-term themes  
-> **Last verified:** 2026-08-30  
-> **See also:** [`status/CURRENT_SPRINT.md`](./status/CURRENT_SPRINT.md) · [`status/FORGE_STATUS.md`](./status/FORGE_STATUS.md)
+> **Last verified:** 2026-12-13  
+> **See also:** [`status/CURRENT_SPRINT.md`](./status/CURRENT_SPRINT.md) · [`status/FORGE_STATUS.md`](./status/FORGE_STATUS.md) · [`architecture/AUTONOMOUS_AGENTIC_EDA_ARCHITECTURE.md`](./architecture/AUTONOMOUS_AGENTIC_EDA_ARCHITECTURE.md) · [`PLAN_AUTONOMOUS_GENERALIST_EDA_AND_WEB_INTEGRATION.md`](./PLAN_AUTONOMOUS_GENERALIST_EDA_AND_WEB_INTEGRATION.md)
 
 ---
 
@@ -104,6 +104,26 @@
    - Investigate peripheral pin coverage anomaly on CC1101/PN532.
    - Optimize LLM context usage to minimize synthesis retries ($<3$ attempts).
 2. **Architectural & Core Cleanups (`ARCHITECTURE_VIOLATIONS.md`)**:
-   - First-class typed `Net` objects in `CircuitGraph`.
-   - Centralized `FootprintRegistry` unifying footprints and pin mappings.
-   - Transactional undo/redo snapshot serialization across 2D/3D editors.
+   - First-class typed `Net` objects in `CircuitGraph` *(consolidated into Phase 7 / `WS-3.1`)*.
+   - Centralized `FootprintRegistry` unifying footprints and pin mappings *(consolidated into Phase 7 / `WS-2.3`)*.
+   - Transactional undo/redo snapshot serialization across 2D/3D editors *(consolidated into Phase 7 / `WS-3.1` & `WS-3.2`)*.
+
+---
+
+### Phase 7 / Phase C: Autonomous Generalist On-Premise Agent, Full KiCad 10 Catalog & Interactive Web Studio (Planned 📋)
+*Canonical Architecture & Gate Checklists (`G0..G6`):* [`architecture/AUTONOMOUS_AGENTIC_EDA_ARCHITECTURE.md`](./architecture/AUTONOMOUS_AGENTIC_EDA_ARCHITECTURE.md)  
+*On-Premise Audit & Empirical Baseline:* [`architecture/ON_PREMISE_LLM_ARCHITECTURE_AUDIT.md`](./architecture/ON_PREMISE_LLM_ARCHITECTURE_AUDIT.md)  
+*File-by-File Master Implementation Plan:* [`PLAN_AUTONOMOUS_GENERALIST_EDA_AND_WEB_INTEGRATION.md`](./PLAN_AUTONOMOUS_GENERALIST_EDA_AND_WEB_INTEGRATION.md)
+
+- [ ] **WS-1 — Unified Local LLM Gateway & `32k` VRAM-Pinned Budget (`knowledge/local_llm_gateway.py`, `Pulse_cfg.json`)**:
+  - Implement `PulseConfig.save()`, align defaults to `ollama-coder :11436` (`qwen3.8-32k:latest`, fixed `num_ctx=32768` in `~5.68 GB` VRAM), unify the 4 fragmented LLM clients, and isolate dense embedding runs from hot generation loops to eliminate VRAM thrashing.
+- [ ] **WS-2 — Universal KiCad 10 Catalog Indexer & `FootprintRegistry` (`core/footprint_registry.py`)**:
+  - Index all **222 `.kicad_sym` libraries** (with `footprint_default`, `ki_fp_filters`, and `extends` inheritance) and all **15,439 `.kicad_mod` footprints** across 156 `.pretty` libraries + `Custom.pretty`, with strict physical Pin↔Pad verification and real courtyard extraction.
+- [ ] **WS-3 — Externalized `DesignWorkspace`, Autonomous Supervisor & Micro-Patch Protocol (`core/design_workspace.py`, `core/autonomous_agent.py`)**:
+  - First-class typed `Net` objects in `CircuitGraph`, persistent *Workspace-as-Memory* with `<= 2k`-token projected views, quantitative quality vector $\mathbf{S}$ & scalar cost $J(\mathbf{S})$ with automatic rollback on regression/oscillation, and stateless `SurgicalMicroPatchWorker` (`PatchList` mutations replacing full-circuit rewrites).
+- [ ] **WS-4 — Universal Verification Ladder (`Gates G0..G6`) & `skills/` Corpus Expansion (`core/verification_gatekeeper.py`, `skills/`)**:
+  - Unify Pin↔Pad checks, graph topology, `core/corpus_evaluator.py`, KiCad 10 `ERC`, `R001..R014`, `VIS-001..VIS-009`, and strict `DRC + Parity` under `skills/finding.schema.json`; expand general YAML rules (regulator I/O caps, LED current-limit/polarity, USB-C `5.1k` CC1/CC2, UART crossover, SPI CS pull-ups, crystal load caps, MCU reserved pins, RF antenna keepouts).
+- [ ] **WS-5 — Production-Grade Deterministic CAD Kernel (`core/service_kernel.py`, `bridge/schematic_generator.py`, `core/auto_placement.py`)**:
+  - Upgrade `SchematicGenerator` to KiCad 10 (`20241228`) with real symbols, conditional mechanical symbols (no phantom `H1..H4/LOGO`), `PWR_FLAG`, and `(no_connect ...)` for `0 ERC`; integrate real `.kicad_mod` courtyards + edge/proximity constraints into placement; wire `FreeRoutingBridge`, dynamic copper pours, isolated-bay via stitching, `Custom.pretty`, and strict `board.kicad_pro` (`Ignored checks: None`) into `PulseLabEngine`.
+- [ ] **WS-6 — Interactive Web Studio Streaming (`SSE/WS`) & Immunized Self-Learning (`app/main.py`, `webapp/`, `knowledge/design_experience.py`)**:
+  - Delegate all FastAPI design/chat routes to `PulseLabEngine` + `DesignWorkspace`, add `POST /api/v1/agent/stream` and `GET /api/v1/library/search`, update `App.tsx`/`AIChatDrawer.tsx`/`PCBViewer2D.tsx` for live gate progress and locked `user_placed` co-design (`tsc --noEmit == 0`), and promote verified `0 DRC / 0 ERC / 100% Parity` runs via `DesignExperience.from_verified_workspace()`.

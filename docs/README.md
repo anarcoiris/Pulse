@@ -3,7 +3,7 @@
 > **Role:** entry / master map  
 > **Status:** active  
 > **Source of truth for:** complete repository documentation hierarchy and structural navigation  
-> **Last verified:** 2026-08-30  
+> **Last verified:** 2026-12-13  
 
 ---
 
@@ -13,8 +13,11 @@
 |------|---------------------|-------------|
 | **Current Sprint** | [`status/CURRENT_SPRINT.md`](./status/CURRENT_SPRINT.md) | Active sprint roadmap, completion matrix, and next actions |
 | **System Status & Metrics** | [`status/FORGE_STATUS.md`](./status/FORGE_STATUS.md) | Verified metrics (198 unit tests, RAG chunks, 36 FastMCP tools) |
-| **Product Roadmap** | [`roadmap.md`](./roadmap.md) | Multi-phase development roadmap and milestone progression |
+| **Product Roadmap** | [`roadmap.md`](./roadmap.md) | Multi-phase development roadmap and milestone progression (incl. Phase 7 Autonomous EDA) |
 | **System Architecture** | [`architecture/APP_ARCHITECTURE.md`](./architecture/APP_ARCHITECTURE.md) | Core component isolation, solver pipelines, and data flow |
+| **Autonomous Agentic EDA Architecture** | [`architecture/AUTONOMOUS_AGENTIC_EDA_ARCHITECTURE.md`](./architecture/AUTONOMOUS_AGENTIC_EDA_ARCHITECTURE.md) | Generalist autonomous control/execution planes, flowcharts, `G0..G6` checklists, and decision methodology |
+| **Master Implementation Plan (WS-1..WS-6)** | [`PLAN_AUTONOMOUS_GENERALIST_EDA_AND_WEB_INTEGRATION.md`](./PLAN_AUTONOMOUS_GENERALIST_EDA_AND_WEB_INTEGRATION.md) | File-by-file plan for full KiCad 10 catalog (15,439 footprints), autonomous agent, CAD kernel, and Web Studio |
+| **On-Premise LLM Audit & Benchmarks** | [`architecture/ON_PREMISE_LLM_ARCHITECTURE_AUDIT.md`](./architecture/ON_PREMISE_LLM_ARCHITECTURE_AUDIT.md) | Verified AS-IS/TO-BE graphs, GTX 1080 VRAM/context math, and local-only reproduction telemetry |
 | **Agent Knowledge & Skills** | [`../skills/README.md`](../skills/README.md) | Structured domain knowledge, EE rules, and intermediate models |
 
 ---
